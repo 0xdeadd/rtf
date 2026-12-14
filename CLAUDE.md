@@ -23,3 +23,9 @@ Deploy with `vercel --prod`. Git is not connected to Vercel.
 - Research on the group and schedule sources: docs/rtf-findings.md (schedule unverified with the group).
 
 - 2026-10-16: deleted the old Hour Club rows (28 meetings, 2 notices, 3 announcements, 8 events, all created April 2026) from the four tables. They are preserved in .supabase-backup/restore.sql (local only). Note: list_tables row counts are estimates and showed 0 while those rows existed; use count(*) to check.
+
+## Durable-state file map
+- `STATUS.md`: dated log, newest on top.
+- `drafts.md`: texts and emails Clint sends (gitignored, local only).
+- `docs/rtf-findings.md`: research on the group and schedule sources.
+- Secrets: `.env.local` (gitignored) and Vercel env; never in git.
