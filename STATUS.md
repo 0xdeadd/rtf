@@ -1,5 +1,12 @@
 # RTF site status
 
+## 2026-12-20 evening: Stripe account and test link built
+- Clint: build all the Stripe pieces now, connect when Derek delivers.
+- Stripe account CREATED under Clint's login as a separate account (not in the colorpop.ink organization): "Road To Freedom Group", live account id acct_1UonXTDf21hZvVGL, its sandbox acct_1UoliPRYRdx1gbpA. Website and description filled in. NOT activated: no bank, no EIN, no identity details entered.
+- Sandbox payment link (customer chooses amount, title "7th Tradition"): https://buy.stripe.com/test_cNibJ356n8HzdDs1rj9sk00 (plink_1UonYmRYRdx1gbpAEvXJHgOm). Page renders. No test payment run (Claude does not type card numbers; Clint can use Stripe's 4242 test card).
+- Preview deploy (not production) with the test link on: https://rtf-carrollton-q299pageb-clints-projects-adb72f91.vercel.app/contribute (may ask for a Vercel login). Production /contribute still 404.
+- Left to do at activation: business type + EIN, Clint as representative, Derek's bank numbers, statement descriptor "RTF GROUP", trim payment methods (sandbox shows Klarna, Affirm, WeChat, Amazon Pay, Crypto by default), create the LIVE payment link, set NEXT_PUBLIC_CONTRIBUTE_URL in Vercel production, `vercel --prod`, $1 live test, print QR sheet.
+
 ## 2026-12-20 afternoon: Derek replied
 - Derek (12:01 PM text): thinks the group has an EIN (unverified), going to the bank Mon 12/21, will bring the checkbook to Group Conscience (date not known here).
 - Follow-up text drafted in drafts.md asking him to get the EIN on file and the exact account name at the bank. Not sent yet.
