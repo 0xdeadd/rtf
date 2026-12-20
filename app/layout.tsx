@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "Log Cabin Carrollton",
   ],
   robots: { index: true, follow: true },
-  metadataBase: new URL("https://rtf-carrollton.vercel.app"),
+  metadataBase: new URL("https://rtfcarrollton.org"),
   openGraph: {
     title: "Road To Freedom Group | RTF",
     description:

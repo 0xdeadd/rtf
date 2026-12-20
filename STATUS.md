@@ -6,7 +6,7 @@
 - Waiting on Derek: routing number, account number, exact name on the account, and whether the group has an EIN. Text to Derek drafted in drafts.md (status there).
 - Site side BUILT on branch worktree-seventh-tradition (not merged, not deployed): /contribute page, /contribute/print QR sheet, nav, footer and home card. All hidden until NEXT_PUBLIC_CONTRIBUTE_URL is set in Vercel. Build and lint pass; checked with a placeholder link.
 - To finish: create the Stripe account, create a choose-your-amount payment link, set statement name "RTF GROUP", set NEXT_PUBLIC_CONTRIBUTE_URL in Vercel, merge, `vercel --prod`, one $1 live test, confirm with Derek it reached the bank.
-- Domain: Clint picked rtfcarrollton.org ($7.98 first year at Namecheap, renews $14.48). Purchase in progress by Clint 12/20 (unverified as bought). After purchase: `vercel domains add rtfcarrollton.org`, DNS, then update metadataBase in app/layout.tsx, the OG URLs, and the hardcoded URL on the print sheet (app/contribute/print/page.tsx).
+- Domain: rtfcarrollton.org BOUGHT 12/20 by Clint, Namecheap order 222853826, $8.18 paid from Account Funds (balance now about $0.82), 1 year to 2027-12-20, auto-renew on, privacy on. Added rtfcarrollton.org and www to Vercel project rtf-carrollton; nameservers set to ns1/ns2.vercel-dns.com at Namecheap 12/20 (propagation pending when written). On this branch: metadataBase and the print sheet URL now use rtfcarrollton.org (goes live when the branch is merged and deployed).
 - Stripe fee about 2.9% plus 30 cents per card payment (from memory, unverified).
 
 ## 2026-12-14 Checkpoint

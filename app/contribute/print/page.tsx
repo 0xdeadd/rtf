@@ -46,7 +46,7 @@ export default async function ContributePrintPage() {
             Scan with your phone camera to contribute by debit card
           </p>
           <p className="text-xl">A.A. members only. You choose the amount.</p>
-          <p className="text-sm">rtf-carrollton.vercel.app/contribute</p>
+          <p className="text-sm">rtfcarrollton.org/contribute</p>
           <p className="no-print text-xs text-gray-500">
             Use your browser&apos;s Print command. Letter size, one page.
           </p>

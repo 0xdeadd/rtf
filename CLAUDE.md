@@ -18,7 +18,7 @@ Deploy with `vercel --prod`. Git is not connected to Vercel.
 
 ## Deploy
 
-- Vercel project: rtf-carrollton (git disconnected). Live: https://rtf-carrollton.vercel.app (verified 2026-10-16).
+- Vercel project: rtf-carrollton (git disconnected). Domain: https://rtfcarrollton.org (bought 2026-12-20 at Namecheap, nameservers on Vercel). Vercel alias https://rtf-carrollton.vercel.app still works (verified 2026-10-16).
 - Deploy: `vercel --prod`, then `git push` separately. GitHub: 0xdeadd/rtf.
 - Research on the group and schedule sources: docs/rtf-findings.md (schedule unverified with the group).
 
