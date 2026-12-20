@@ -1,5 +1,14 @@
 # RTF site status
 
+## 2026-12-20 12:30 PM: demo ready for Group Conscience (Mon 12/21 evening)
+- Clint asked for the test link on the live site so he can show the group, plus a printed QR sheet for the table.
+- LIVE on https://rtfcarrollton.org: /contribute (with a "Demo only, test mode" notice that shows automatically while the link is a Stripe test link), /contribute/print, and /give (307 redirect to the Stripe link). NEXT_PUBLIC_CONTRIBUTE_URL is set in Vercel Production to the SANDBOX link https://buy.stripe.com/test_cNibJ356n8HzdDs1rj9sk00. No real money can move.
+- The printed QR encodes https://rtfcarrollton.org/give, not the Stripe link, so the same sheet keeps working when the live link replaces the test one.
+- QR sheet PDF: print/7th-tradition-qr-sheet.pdf. One copy sent to printer Brother_MFC_J1205W (job 361). QR not machine-verified here (no decoder installed); scan it with a phone.
+- Sandbox payment methods trimmed to Cards, Apple Pay, Google Pay, Cash App Pay for US members (Klarna, Affirm, WeChat Pay, Crypto, Link, Amazon Pay, Kakao Pay turned off). A dozen foreign-only methods are still on in the sandbox; they do not show to US phones. The LIVE account needs the same trim at activation.
+- To demo a payment: any amount, card 4242 4242 4242 4242, any future date, any CVC, any ZIP.
+- GOING LIVE: activate the Stripe account (EIN, Clint as representative, Derek's bank numbers), set statement descriptor RTF GROUP, trim live payment methods, create the live link, replace NEXT_PUBLIC_CONTRIBUTE_URL in Vercel Production, `vercel --prod`, $1 real test.
+
 ## 2026-12-20 evening: Stripe account and test link built
 - Clint: build all the Stripe pieces now, connect when Derek delivers.
 - Stripe account CREATED under Clint's login as a separate account (not in the colorpop.ink organization): "Road To Freedom Group", live account id acct_1UonXTDf21hZvVGL, its sandbox acct_1UoliPRYRdx1gbpA. Website and description filled in. NOT activated: no bank, no EIN, no identity details entered.
