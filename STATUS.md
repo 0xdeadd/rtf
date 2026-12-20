@@ -1,5 +1,12 @@
 # RTF site status
 
+## 2026-12-20 later: merged, deployed, domain live
+- Branch worktree-seventh-tradition merged to main (fast-forward, 4d6709d) and deployed with `vercel --prod` at Clint's go. Contribution page is still hidden (/contribute returns 404) because NEXT_PUBLIC_CONTRIBUTE_URL is not set.
+- https://rtfcarrollton.org is LIVE: certificate issued for apex and www, home, /meetings and /og.png return 200 when tested against Vercel directly. Public DNS (1.1.1.1, 8.8.8.8) resolves to Vercel. This Mac's own DNS cache was still stale at the time, so a browser check from the house may lag (unverified through local DNS).
+- Text to Derek SENT by Clint 12/20. Waiting on: routing number, account number, exact account name, EIN yes or no.
+- EIN: Clint does not know if the group has one. Recommendation given: if none, get a free EIN at IRS.gov before opening the Stripe account, instead of running it under Clint's Social Security number.
+- Next: Derek's answer, then create the separate Stripe account under Clint's login, payment link, set the env var in Vercel, redeploy, $1 live test, print the QR sheet.
+
 ## 2026-12-20 7th Tradition card link and domain (in progress)
 - Decided at Group Conscience (November): accept 7th Tradition contributions by debit card through a Stripe link. Derek is treasurer.
 - Stripe plan (Clint 12/20): a separate "Road To Freedom Group" account under Clint's existing Stripe login, Clint as the named person, payouts to the GROUP checking account. Not the Color Pop account. Account NOT created yet.
