@@ -29,3 +29,8 @@ Deploy with `vercel --prod`. Git is not connected to Vercel.
 - `drafts.md`: texts and emails Clint sends (gitignored, local only).
 - `docs/rtf-findings.md`: research on the group and schedule sources.
 - Secrets: `.env.local` (gitignored) and Vercel env; never in git.
+
+## 7th Tradition / Stripe
+
+- The group accepts 7th Tradition contributions by debit card through a Stripe payment link. The feature is hidden (pages 404, no nav, footer, or home links) until `NEXT_PUBLIC_CONTRIBUTE_URL` is set in Vercel, then redeploy (it is inlined at build time).
+- Pages: `/contribute` and `/contribute/print` (QR sheet, letter size). Config in `lib/contribute.ts` (https URLs only).

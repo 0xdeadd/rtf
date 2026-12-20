@@ -5,9 +5,11 @@ import {
   NotebookPen,
   MapPin,
   ArrowRight,
+  HandCoins,
 } from "lucide-react";
 import Link from "next/link";
 import { getAnnouncements } from "@/lib/data";
+import { hasContribute } from "@/lib/contribute";
 
 export const revalidate = 3600;
 
@@ -59,7 +61,7 @@ export default async function Home() {
       {/* Quick Links */}
       <section className="bg-warm-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className={`grid grid-cols-1 sm:grid-cols-2 ${hasContribute ? "lg:grid-cols-3" : "lg:grid-cols-5"} gap-6`}>
             {[
               {
                 icon: CalendarDays,
@@ -92,6 +94,17 @@ export default async function Home() {
                 href: "https://tenth-step-taupe.vercel.app",
                 external: true,
               },
+              ...(hasContribute
+                ? [
+                    {
+                      icon: HandCoins,
+                      title: "7th Tradition",
+                      description: "Contribute to the group by debit card.",
+                      href: "/contribute",
+                      external: false,
+                    },
+                  ]
+                : []),
             ].map(({ icon: Icon, title, description, href, external }) => {
               const cardClass =
                 "bg-white rounded-xl p-6 border border-warm-gray hover:shadow-md transition-shadow group";

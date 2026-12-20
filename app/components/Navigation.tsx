@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Menu, X, Clock, ExternalLink } from "lucide-react";
+import { hasContribute } from "@/lib/contribute";
 
 const TENTH_STEP_URL = "https://tenth-step-taupe.vercel.app";
 
@@ -18,6 +19,7 @@ export default function Navigation() {
     { href: "/events", label: "Events" },
     { href: "/resources", label: "Resources" },
     { href: "/contact", label: "Contact" },
+    ...(hasContribute ? [{ href: "/contribute", label: "7th Tradition" }] : []),
   ];
 
   return (

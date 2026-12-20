@@ -13,3 +13,5 @@ npm run build    # production build
 ```
 
 Deploy with `vercel --prod` from the CLI. Git is not connected to Vercel, so pushing to git does not deploy.
+
+The 7th Tradition pages (`/contribute`, `/contribute/print`) and their links stay hidden until `NEXT_PUBLIC_CONTRIBUTE_URL` is set to a Stripe payment link.

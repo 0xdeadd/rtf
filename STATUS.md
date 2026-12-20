@@ -1,5 +1,14 @@
 # RTF site status
 
+## 2026-12-20 7th Tradition card link and domain (in progress)
+- Decided at Group Conscience (November): accept 7th Tradition contributions by debit card through a Stripe link. Derek is treasurer.
+- Stripe plan (Clint 12/20): a separate "Road To Freedom Group" account under Clint's existing Stripe login, Clint as the named person, payouts to the GROUP checking account. Not the Color Pop account. Account NOT created yet.
+- Waiting on Derek: routing number, account number, exact name on the account, and whether the group has an EIN. Text to Derek drafted in drafts.md (status there).
+- Site side BUILT on branch worktree-seventh-tradition (not merged, not deployed): /contribute page, /contribute/print QR sheet, nav, footer and home card. All hidden until NEXT_PUBLIC_CONTRIBUTE_URL is set in Vercel. Build and lint pass; checked with a placeholder link.
+- To finish: create the Stripe account, create a choose-your-amount payment link, set statement name "RTF GROUP", set NEXT_PUBLIC_CONTRIBUTE_URL in Vercel, merge, `vercel --prod`, one $1 live test, confirm with Derek it reached the bank.
+- Domain: Clint picked rtfcarrollton.org ($7.98 first year at Namecheap, renews $14.48). Purchase in progress by Clint 12/20 (unverified as bought). After purchase: `vercel domains add rtfcarrollton.org`, DNS, then update metadataBase in app/layout.tsx, the OG URLs, and the hardcoded URL on the print sheet (app/contribute/print/page.tsx).
+- Stripe fee about 2.9% plus 30 cents per card payment (from memory, unverified).
+
 ## 2026-12-14 Checkpoint
 - Live: https://rtf-carrollton.vercel.app (Vercel project rtf-carrollton, GitHub 0xdeadd/rtf, main in sync at cb787d0).
 - Admin: /admin, one shared password. It is in the local .env.local (ADMIN_PASSWORD, gitignored) and in the Vercel env. Clint has it.

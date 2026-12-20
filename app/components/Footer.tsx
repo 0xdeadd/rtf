@@ -1,5 +1,6 @@
 import { Clock, MapPin } from "lucide-react";
 import Link from "next/link";
+import { hasContribute } from "@/lib/contribute";
 
 export default function Footer() {
   return (
@@ -54,6 +55,13 @@ export default function Footer() {
                   Contact
                 </Link>
               </li>
+              {hasContribute && (
+                <li>
+                  <Link href="/contribute" className="hover:text-amber transition-colors">
+                    7th Tradition
+                  </Link>
+                </li>
+              )}
               <li>
                 <a
                   href="https://tenth-step-taupe.vercel.app"
