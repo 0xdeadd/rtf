@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
-import { CONTRIBUTE_URL, hasContribute } from "@/lib/contribute";
+import { GIVE_URL, hasContribute } from "@/lib/contribute";
 
 export const metadata: Metadata = {
   title: "7th Tradition QR Sheet | RTF",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default async function ContributePrintPage() {
   if (!hasContribute) notFound();
 
-  const svg = await QRCode.toString(CONTRIBUTE_URL, {
+  const svg = await QRCode.toString(GIVE_URL, {
     type: "svg",
     errorCorrectionLevel: "M",
     margin: 1,
@@ -46,7 +46,7 @@ export default async function ContributePrintPage() {
             Scan with your phone camera to contribute by debit card
           </p>
           <p className="text-xl">A.A. members only. You choose the amount.</p>
-          <p className="text-sm">rtfcarrollton.org/contribute</p>
+          <p className="text-sm">rtfcarrollton.org/give</p>
           <p className="no-print text-xs text-gray-500">
             Use your browser&apos;s Print command. Letter size, one page.
           </p>

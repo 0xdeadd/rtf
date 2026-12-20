@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HandCoins, CreditCard, Printer } from "lucide-react";
-import { CONTRIBUTE_URL, hasContribute } from "@/lib/contribute";
+import { CONTRIBUTE_URL, hasContribute, isTestLink } from "@/lib/contribute";
 
 export const metadata: Metadata = {
   title: "7th Tradition | RTF",
@@ -33,6 +33,12 @@ export default function ContributePage() {
 
       <section className="bg-warm-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          {isTestLink && (
+            <div className="mb-6 rounded-xl border-2 border-amber bg-amber/10 p-4 text-center text-navy-dark font-medium">
+              Demo only. This link is in test mode, so no card is charged and
+              no money moves yet.
+            </div>
+          )}
           <div className="bg-white rounded-xl border border-warm-gray p-6 sm:p-8 space-y-4 text-text-muted leading-relaxed">
             <p>
               The basket is still passed at every meeting. This is the same
