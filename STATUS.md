@@ -1,5 +1,10 @@
 # RTF site status
 
+## 2026-12-20 afternoon: Derek replied
+- Derek (12:01 PM text): thinks the group has an EIN (unverified), going to the bank Mon 12/21, will bring the checkbook to Group Conscience (date not known here).
+- Follow-up text drafted in drafts.md asking him to get the EIN on file and the exact account name at the bank. Not sent yet.
+- Home network DNS was still caching the pre-purchase answers for rtfcarrollton.org at about 12:30 PM (site fine at the source); expected to clear by about 1:15 PM.
+
 ## 2026-12-20 later: merged, deployed, domain live
 - Branch worktree-seventh-tradition merged to main (fast-forward, 4d6709d) and deployed with `vercel --prod` at Clint's go. Contribution page is still hidden (/contribute returns 404) because NEXT_PUBLIC_CONTRIBUTE_URL is not set.
 - https://rtfcarrollton.org is LIVE: certificate issued for apex and www, home, /meetings and /og.png return 200 when tested against Vercel directly. Public DNS (1.1.1.1, 8.8.8.8) resolves to Vercel. This Mac's own DNS cache was still stale at the time, so a browser check from the house may lag (unverified through local DNS).
