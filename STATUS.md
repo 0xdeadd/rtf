@@ -1,5 +1,11 @@
 # RTF site status
 
+## 2026-12-21: Stripe docs check on business type
+- docs.stripe.com/connect/identity-verification: US business type "company" has a structure "unincorporated_association" (two or more people, no formal entity). Best match for the group. The dashboard activation form does NOT show it; asked support in the live chat how to get it set. No human had joined after about 13 minutes.
+- Stripe's tax ID guidance: the Nonprofit type is only for 501(c)(3) organizations. Do not pick Nonprofit.
+- Documents Stripe accepts: IRS 147C or SS-4 confirmation letter, name matching the IRS record exactly. Worth asking Derek for the letter.
+- Still unverified: whether a 1099-K would use the group's EIN or Clint's SSN under "Unregistered business". Do not submit activation until answered.
+
 ## 2026-12-21: asked Stripe support about the business type (Clint chose this route)
 - Stripe's AI assistant (not a person): says "Unregistered business" fits an unincorporated group without a 501(c)(3) letter, and that "Nonprofit organization" does not apply without one. If documents are requested: IRS Letter 147C or SS-4 confirmation letter, with the name matching the IRS record exactly; a bank-issued document showing name and address may also work.
 - It could NOT confirm whether the account and any 1099-K would be under the group's EIN or the representative's SSN. Handed off to a human by live chat; answer pending when this was written. No EIN or bank numbers were given in the chat. Activation form still not submitted.
