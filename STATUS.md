@@ -2,7 +2,7 @@
 
 ## 2026-12-22 late afternoon: Stripe status check by live chat
 - Activation form re-checked: still the original four business types, nothing preselected. Change NOT applied.
-- Live chat agent Ken: Stripe's internal team is still working the case; case id sco_Vr14aWiKlczt0M; updates come by email in the existing thread; reply to that email to ask for status. Asked him for a timeframe and to note on the case that we are ready to activate; no answer to those two yet when this was written.
+- Live chat agent Ken: Stripe's internal team is still working the case; case id sco_Vr14aWiKlczt0M; updates come by email in the existing thread; reply to that email to ask for status. Timeframe per Ken: that team normally answers within 24 to 48 hours (so by about the night of 12/23), sometimes sooner. He could not add to the case itself but said he would note that we reached out 12/22.
 - Clint's reply to Sheilan appears sent (thread shows 3 messages). No response yet.
 - NEXT: wait for Stripe's email. Do not submit the activation form before it. Re-check the thread next session.
 
