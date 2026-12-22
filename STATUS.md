@@ -1,5 +1,12 @@
 # RTF site status
 
+## 2026-12-22: Stripe answered by email (thread "Selecting Business Type for Unincorporated Association Account")
+- Sheilan, Stripe Support, 12/22 12:16 AM ET: the dashboard form cannot select unincorporated association (API only). Stripe is MANUALLY setting acct_1UonXTDf21hZvVGL to business type Company, structure unincorporated_association, and will write again in the same thread when done. NOT confirmed done yet as of this entry.
+- Tax question answered: as a company type the account is registered under the business EIN, and the 1099-K reflects the business, not Clint personally.
+- Stripe WILL require a verification document later: IRS Letter 147C, SS-4 confirmation letter, IRS Fax Transmission Letter, or EIN Assistance Letter. Derek needs to find the EIN letter, or the group's IRS responsible party requests a 147C.
+- WAITING ON: (1) Stripe's "update complete" email, (2) the IRS EIN letter from Derek. Then finish activation (Clint types EIN, own ID details, bank numbers), statement descriptor, trim live payment methods, live link, swap NEXT_PUBLIC_CONTRIBUTE_URL in Vercel, deploy, $1 test.
+- Unknown here: how the 12/21 Group Conscience demo went.
+
 ## 2026-12-21: Stripe support case moved to email
 - Live agent Jon could not answer in chat, consulted a teammate, and is converting the case to email (goes to the address on the Stripe account; watch that thread). Open questions: (1) can the structure be set to unincorporated association, or which option to pick; (2) does the 1099-K use the group's EIN or the representative's SSN.
 - He asked for a screenshot of the form; the options were typed out instead and he accepted that. No EIN, SSN or bank numbers were shared.
