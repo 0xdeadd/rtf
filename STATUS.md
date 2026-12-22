@@ -1,5 +1,13 @@
 # RTF site status
 
+## 2026-12-22: packages updated, schedule verified, Tuesday morning meeting added
+- Group Conscience 12/21: everybody liked the 7th Tradition demo. No changes requested.
+- Dependencies: next 16.2.2 to 16.5.3, react 19.2.4 to 19.3.1, plus supabase-js, tailwind, lucide-react, eslint and types. `npm audit` 21 vulnerable packages (2 critical, 8 high) down to 0. No source changes, no overrides. Lint and build pass; pages, /give redirect, admin login and 401s on unauthenticated writes checked locally; real Supabase reads checked locally.
+- Schedule: Clint confirmed every line. Added Tuesday 9:45 AM (Open) to Supabase and data/meetings.json; Tuesday 5:45 PM sort_order moved to 1. Meeting notice now reads "Schedule confirmed by the group in December 2026."
+- Global CLAUDE.md: the spent Namecheap credit line was replaced with the express-checkout lesson.
+- Note: Next 16.5 `next dev` may rewrite AGENTS.md (agentRules); not disabled, Clint's call.
+- Still waiting: Stripe "update complete" email; IRS EIN letter from Derek (text sent 12/22).
+
 ## 2026-12-22: Stripe answered by email (thread "Selecting Business Type for Unincorporated Association Account")
 - Sheilan, Stripe Support, 12/22 12:16 AM ET: the dashboard form cannot select unincorporated association (API only). Stripe is MANUALLY setting acct_1UonXTDf21hZvVGL to business type Company, structure unincorporated_association, and will write again in the same thread when done. NOT confirmed done yet as of this entry.
 - Tax question answered: as a company type the account is registered under the business EIN, and the 1099-K reflects the business, not Clint personally.

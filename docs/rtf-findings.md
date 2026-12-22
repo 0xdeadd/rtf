@@ -26,3 +26,7 @@ Researched 2026-10-16. Source of record: Georgia AA state directory (find.aageor
 ## Context
 - The Hour Club = "24 Hour Clubhouse", 218 Mandeville Ave, hosts the Consolidated Group (21 meetings/week). Separate from RTF.
 - Other Carrollton groups: Fairfield Group (Bethany Christian Church), Striving for Serenity (St. Andrew, women's).
+
+## 2026-12-22: schedule verified
+- Clint confirmed the full schedule above on 2026-12-22 (the day after Group Conscience). It is no longer "unverified".
+- Added the same day: Tuesday 9:45 AM, Open. Clint described it as "with Steve"; the name is NOT published on the site (anonymity default, Claude's choice, Clint can overrule). Format not yet given.

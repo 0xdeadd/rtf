@@ -27,6 +27,14 @@
   },
   {
     "day_of_week": 2,
+    "time": "9:45 AM",
+    "tags": [
+      "Open"
+    ],
+    "note": ""
+  },
+  {
+    "day_of_week": 2,
     "time": "5:45 PM",
     "tags": [
       "Open",
