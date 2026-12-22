@@ -1,5 +1,12 @@
 # RTF site status
 
+## 2026-12-22 afternoon: EIN letter is probably lost; fallback plan
+- Derek does not have the IRS EIN letter; "Elaine might" (Clint expects it cannot be found).
+- I cannot fetch it from the web. IRS routes (irs.gov/businesses/employer-identification-number): call 800-829-4933, Mon to Fri 7am to 7pm, and request Letter 147C (caller must be someone the IRS has on file as authorized for the EIN; who that is for the group is UNKNOWN); or a digital CP575 through an IRS Business Tax Account (eligibility not checked). Delivery method of a 147C not documented on the pages read.
+- Stripe fallback (support.stripe.com "verify your unincorporated entity"): if none of the IRS letters is available, a document showing the entity's NAME and ADDRESS is accepted, for example "any bank-issued document" or a utility bill. Uploaded in the Dashboard, not screenshots. EASIEST PATH: a Synovus bank statement for the group account. Check it shows an address.
+- Also worth asking Synovus: the bank may hold a copy of the EIN letter from when the account was opened, and can say the exact name tied to the EIN.
+- Photo-to-schedule feature (Clint asked 12/22): admin "Update from photo" button, reads meetings AND announcements, review-then-apply, for Clint plus a couple of others. Needs an Anthropic API key from Clint and a photo of the paper schedule (he will have it tonight). Plan shown, build not started.
+
 ## 2026-12-22: packages updated, schedule verified, Tuesday morning meeting added
 - Group Conscience 12/21: everybody liked the 7th Tradition demo. No changes requested.
 - Dependencies: next 16.2.2 to 16.5.3, react 19.2.4 to 19.3.1, plus supabase-js, tailwind, lucide-react, eslint and types. `npm audit` 21 vulnerable packages (2 critical, 8 high) down to 0. No source changes, no overrides. Lint and build pass; pages, /give redirect, admin login and 401s on unauthenticated writes checked locally; real Supabase reads checked locally.
