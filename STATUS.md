@@ -1,5 +1,11 @@
 # RTF site status
 
+## 2026-12-22 late afternoon: Stripe status check by live chat
+- Activation form re-checked: still the original four business types, nothing preselected. Change NOT applied.
+- Live chat agent Ken: Stripe's internal team is still working the case; case id sco_Vr14aWiKlczt0M; updates come by email in the existing thread; reply to that email to ask for status. Asked him for a timeframe and to note on the case that we are ready to activate; no answer to those two yet when this was written.
+- Clint's reply to Sheilan appears sent (thread shows 3 messages). No response yet.
+- NEXT: wait for Stripe's email. Do not submit the activation form before it. Re-check the thread next session.
+
 ## 2026-12-22 afternoon: photo reader tuned and verified on production
 - Three rounds of fixes deployed (latest e4cb6c3): Same rows keep live wording; page-wide statements ("all open, 1 hour") no longer copied into notes; each meeting's full line wording kept in its note; "&" equals "and".
 - Final test read on production with the made-up image: 8 meetings Same, Friday 6:30 PM Added, Friday 5:45 PM listed as Removed, two announcements read, fake last name and phone number left out with warnings. About 25 seconds. Test proposal discarded with Start over; NOTHING applied; live schedule unchanged (9 meetings incl. Tuesday 9:45 AM).
