@@ -1,5 +1,9 @@
 # RTF site status
 
+## 2026-12-21: asked Stripe support about the business type (Clint chose this route)
+- Stripe's AI assistant (not a person): says "Unregistered business" fits an unincorporated group without a 501(c)(3) letter, and that "Nonprofit organization" does not apply without one. If documents are requested: IRS Letter 147C or SS-4 confirmation letter, with the name matching the IRS record exactly; a bank-issued document showing name and address may also work.
+- It could NOT confirm whether the account and any 1099-K would be under the group's EIN or the representative's SSN. Handed off to a human by live chat; answer pending when this was written. No EIN or bank numbers were given in the chat. Activation form still not submitted.
+
 ## 2026-12-21 later: account name and IRS check
 - Derek: the name printed on the group's checks is "ROAD TO FREEDOM" (no "Group"). Use that exact name as the legal name in Stripe.
 - IRS Tax Exempt Organization Search (all databases, by organization name "Road To Freedom", state Georgia): NO results. So there is no 501(c)(3) determination on record under that name (name search only; not searched by EIN, and a different registered name is possible, so unverified beyond that).
