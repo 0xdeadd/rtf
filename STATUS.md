@@ -1,5 +1,11 @@
 # RTF site status
 
+## 2026-12-22 later: first real photo read, Stripe still pending
+- Photo feature merged and deployed (9ef530d). First REAL read on production with a made-up test image: about 20 seconds, caught the changed Friday time, both announcements, and left out a fake last name and phone number with warnings. Nothing applied. Found: unchanged rows were wrongly badged "Changed"; fix made on branch worktree-photo-update (not yet deployed when written), plus "Same" rows keep the live wording.
+- Clint saved the admin password into 1Password on 12/22.
+- Stripe: as of early afternoon 12/22 NO "update complete" email, and the Activate Payments form still shows the original four business types. Live-account settings (payment methods) are not reachable before activation. Do NOT submit the form until Stripe confirms the manual change to Company / unincorporated_association.
+- Gmail draft reply to Stripe Support created (asks for status, and whether a bank statement satisfies the document requirement). Clint to send. Text in drafts.md.
+
 ## 2026-12-22 afternoon: "Update from photo" built
 - Admin page section: take or choose a photo of the paper schedule, Claude reads meetings and announcements, the person reviews and edits, then Apply. Undo after apply. Routes /api/admin/photo/{extract,apply,restore}, all behind the admin login. Code in lib/photo-*.ts and app/admin/(protected)/PhotoUpdate.tsx. Details in CLAUDE.md.
 - Hidden until ANTHROPIC_API_KEY is set. Clint created Console key "rtf-site" (never expires) and pasted it into Vercel Production himself on 12/22. Claude never saw the key. Model: claude-fable-5-2 by default, PHOTO_MODEL overrides.
