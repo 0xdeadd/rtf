@@ -1,5 +1,10 @@
 # RTF site status
 
+## 2026-12-21: Derek delivered the EIN and bank numbers
+- Clint sent a photo: the group HAS an EIN, and a check from the group account at Synovus Bank shows the routing and account numbers. The numbers are deliberately NOT written here or anywhere in the project (this file syncs to Drive). Clint has the photo; Claude does not type or store them.
+- Stripe live activation started for acct_1UonXTDf21hZvVGL: chose "Create a new account" (no reuse of Color Pop or personal details). STOPPED at the business type step. Stripe's choices: Unregistered business (sole proprietor), Registered business (LLC, partnership, corporation only), Nonprofit organization (labelled 501(c)(3)), Government. No "unincorporated association" option. Waiting on Clint's pick.
+- Still needed from Clint: the exact name printed on the check / EIN letter (Stripe checks the legal name against the IRS record for the EIN).
+
 ## 2026-12-20 12:30 PM: demo ready for Group Conscience (Mon 12/21 evening)
 - Clint asked for the test link on the live site so he can show the group, plus a printed QR sheet for the table.
 - LIVE on https://rtfcarrollton.org: /contribute (with a "Demo only, test mode" notice that shows automatically while the link is a Stripe test link), /contribute/print, and /give (307 redirect to the Stripe link). NEXT_PUBLIC_CONTRIBUTE_URL is set in Vercel Production to the SANDBOX link https://buy.stripe.com/test_cNibJ356n8HzdDs1rj9sk00. No real money can move.
