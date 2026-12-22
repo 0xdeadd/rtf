@@ -48,8 +48,11 @@ Rules:
 - Transcribe only what is on the paper. Never invent or fill in anything.
 - Meeting times are written "h:mm AM" or "h:mm PM".
 - day_of_week is 0 for Sunday through 6 for Saturday. A meeting held on several days is listed once per day.
-- tags come from this list when they fit: ${PHOTO_TAGS.join(", ")}. The first tag is Open or Closed; if the paper does not say, use Open. Put anything else about a meeting in note (use an empty string when there is nothing).
-- A note holds ONLY words written on that meeting's own line or directly attached to it. Never copy into notes anything that applies to the whole page or a whole section (such as "all meetings are open", "all meetings 1 hour", the location or a section heading). A page-wide "open" or "closed" statement only sets the Open or Closed tag. Never put a duration in a note unless that meeting's own line gives one different from the page-wide duration.
+- tags come from this list when they fit: ${PHOTO_TAGS.join(", ")}. The first tag is Open or Closed; if the paper does not say, use Open.
+- note is the description written on that meeting's own line or directly attached to it, copied in full as written, without the day and time. Never remove words from it because a tag covers them. The one exception: when the description is nothing more than a single tag from the list (such as "Discussion" or "Grapevine"), use an empty string.
+  Example: "5:45 PM Big Book Study (first 164 pages)" gives tags Open and Big Book, note "Big Book Study (first 164 pages)".
+  Example: "5:45 PM Step Study" gives tags Open and 12 Step Study, note "Step Study".
+- A note never holds words from elsewhere on the page. Never copy into notes anything that applies to the whole page or a whole section (such as "all meetings are open", "all meetings 1 hour", the location or a section heading). A page-wide "open" or "closed" statement only sets the Open or Closed tag. Never put a duration in a note unless that meeting's own line gives one different from the page-wide duration.
 - Announcements are notices on the paper that are not part of the weekly schedule. date is YYYY-MM-DD only when the paper shows a full date including the year; otherwise use null and keep any date wording in the body.
 - ANONYMITY: never output a person's last name, phone number, email address or home address. Keep first names only if the paper shows them. When you leave any of these out, add a warning that says what kind of thing was left out, without repeating it.
 - Anything illegible or crossed out goes in warnings with a short description. Do not guess it.

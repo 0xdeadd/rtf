@@ -253,3 +253,9 @@ test("diffMeetings reads & as and, and an identical note as unchanged", () => {
     assert.deepEqual(status(current, m(0, "5:45 PM", ["Open", "11th Step"], note)), ["unchanged"], note);
   }
 });
+
+test("diffMeetings keeps Step Study as a note under the 12 Step Study tag", () => {
+  const current = live(3, "5:45 PM", ["Open", "12 Step Study"], "Step Study");
+  assert.deepEqual(status(current, m(3, "5:45 PM", ["Open", "12 Step Study"], "Step Study")), ["unchanged"]);
+  assert.deepEqual(status(current, m(3, "5:45 PM", ["Open", "12 Step Study"])), ["changed"]);
+});
