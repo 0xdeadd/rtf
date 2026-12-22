@@ -6,6 +6,7 @@ import {
   scrubPersonalInfo,
   normalizeTime,
   orderMeetings,
+  preferLiveForSame,
   sanitizeExtraction,
   validateApply,
   validateSnapshot,
@@ -186,4 +187,62 @@ test("isOnSite ignores case, spacing and punctuation", () => {
   assert.ok(isOnSite("  group conscience, sundays meeting ", live));
   assert.ok(!isOnSite("Group conscience", live));
   assert.ok(!isOnSite("!!!", [{ title: "???" }]));
+});
+
+const live = (day_of_week: number, time: string, tags: string[], note: string | null) => ({
+  day_of_week,
+  time,
+  tags,
+  note,
+});
+const status = (current: ReturnType<typeof live>, proposed: ReturnType<typeof m>) =>
+  diffMeetings([current], [proposed]).map((r) => r.status);
+
+test("diffMeetings calls the same meeting on paper and on the site unchanged", () => {
+  assert.deepEqual(status(live(2, "9:45 AM", ["Open"], null), m(2, "9:45 AM")), ["unchanged"]);
+  assert.deepEqual(
+    status(live(4, "5:45 PM", ["Open", "Discussion"], null), m(4, "5:45 PM", ["Open", "Discussion"], "Discussion")),
+    ["unchanged"]
+  );
+  assert.deepEqual(
+    status(
+      live(1, "5:45 PM", ["Open", "Big Book"], "Big Book Study, first 164 pages"),
+      m(1, "5:45 PM", ["Open", "Big Book"], "Big Book Study (first  164 pages)")
+    ),
+    ["unchanged"]
+  );
+});
+
+test("diffMeetings ignores tag order, case and a note that only repeats the tags", () => {
+  const current = live(4, "5:45 PM", ["discussion", "OPEN"], null);
+  assert.deepEqual(status(current, m(4, "5:45 PM", ["Open", "Discussion"], "Open discussion.")), ["unchanged"]);
+  assert.deepEqual(status(current, m(4, "5:45 PM", ["Open", "Discussion"], "Discussion, bring a chip")), [
+    "changed",
+  ]);
+});
+
+test("diffMeetings still reports different tags as changed", () => {
+  assert.deepEqual(
+    status(live(4, "5:45 PM", ["Open", "Discussion"], null), m(4, "5:45 PM", ["Closed", "Discussion"])),
+    ["changed"]
+  );
+});
+
+test("preferLiveForSame keeps the live wording only on unchanged rows", () => {
+  const current = [
+    live(1, "5:45 PM", ["Open", "Big Book"], "Big Book Study, first 164 pages"),
+    live(4, "5:45 PM", ["Open", "Discussion"], null),
+    live(5, "5:45 PM", ["Open"], "Old note"),
+  ];
+  const proposed = [
+    m(1, "5:45 PM", ["Open", "Big Book"], "Big Book Study (first 164 pages)"),
+    m(4, "5:45 PM", ["Open", "Discussion"], "Discussion"),
+    m(5, "5:45 PM", ["Open"], "New note"),
+    m(6, "9:00 AM", ["Open"], "Added"),
+  ];
+  assert.deepEqual(
+    preferLiveForSame(current, proposed).map((x) => x.note),
+    ["Big Book Study, first 164 pages", "", "New note", "Added"]
+  );
+  assert.equal(proposed[1].note, "Discussion");
 });

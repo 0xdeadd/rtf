@@ -12,6 +12,7 @@ import {
   diffMeetings,
   isOnSite,
   normalizeTime,
+  preferLiveForSame,
   type Extraction,
   type ProposedAnnouncement,
   type ProposedMeeting,
@@ -194,7 +195,7 @@ export default function PhotoUpdate() {
     }
     const { proposal, current } = data;
     setDraft({
-      meetings: proposal.meetings.map((m) => ({ ...m, key: nextKey++ })),
+      meetings: preferLiveForSame(current.meetings, proposal.meetings).map((m) => ({ ...m, key: nextKey++ })),
       announcements: proposal.announcements.map((a) => ({
         ...a,
         key: nextKey++,
@@ -405,7 +406,7 @@ export default function PhotoUpdate() {
                   <div key={day} className="space-y-2">
                     <h4 className="text-sm font-semibold text-navy-dark">{DAYS[day]}</h4>
                     {rows.map((m) => {
-                      const status = diff[draft.meetings.indexOf(m)].status;
+                      const { status, current: live } = diff[draft.meetings.indexOf(m)];
                       const badTime = !normalizeTime(m.time);
                       return (
                         <div key={m.key} className="rounded-lg border border-warm-gray p-3 space-y-2">
@@ -424,6 +425,12 @@ export default function PhotoUpdate() {
                               Delete
                             </button>
                           </div>
+                          {status === "changed" && live && (
+                            <p className="text-xs text-text-muted">
+                              On the site: {live.tags.join(", ") || "no tags"}.{" "}
+                              {live.note?.trim() ? `Note: ${live.note.trim()}` : "No note."}
+                            </p>
+                          )}
                           <div className="grid grid-cols-2 gap-2">
                             <select
                               aria-label="Day"

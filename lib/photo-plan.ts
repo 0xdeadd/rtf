@@ -116,9 +116,9 @@ export function scrubPersonalInfo(value: string): string {
     .trim();
 }
 
-/** Lower case words only, for comparing titles. */
-const titleKey = (title: string) =>
-  title
+/** Lower case words only, for comparing titles, notes and tags. */
+const wordsKey = (value: string) =>
+  value
     .toLowerCase()
     .replace(/['\u2019]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
@@ -126,8 +126,8 @@ const titleKey = (title: string) =>
 
 /** True when an announcement with this title is already live. */
 export function isOnSite(title: string, live: { title: string }[]): boolean {
-  const key = titleKey(title);
-  return key !== "" && live.some((a) => titleKey(a.title) === key);
+  const key = wordsKey(title);
+  return key !== "" && live.some((a) => wordsKey(a.title) === key);
 }
 
 function cleanTags(value: unknown): { tags: string[]; extra: string[] } {
@@ -236,9 +236,20 @@ type MeetingLike = { day_of_week: number; time: string; tags: string[]; note: st
 const meetingKey = (m: MeetingLike) =>
   `${m.day_of_week}|${normalizeTime(m.time) ?? m.time.trim().toLowerCase()}`;
 
+const tagsKey = (m: MeetingLike) => [...new Set((m.tags ?? []).map(wordsKey))].sort().join("|");
+
+/** The note as words, or "" when it only repeats the meeting's own tags. */
+function noteKey(m: MeetingLike): string {
+  const note = wordsKey(m.note ?? "");
+  let rest = ` ${note} `;
+  for (const tag of (m.tags ?? []).map(wordsKey).sort((a, b) => b.length - a.length)) {
+    if (tag) rest = rest.split(` ${tag} `).join(" ");
+  }
+  return rest.trim() ? note : "";
+}
+
 const sameDetails = (a: MeetingLike, b: MeetingLike) =>
-  (a.note ?? "").trim() === (b.note ?? "").trim() &&
-  [...a.tags].sort().join("|") === [...b.tags].sort().join("|");
+  tagsKey(a) === tagsKey(b) && noteKey(a) === noteKey(b);
 
 export function diffMeetings<C extends MeetingLike, P extends MeetingLike>(
   current: C[],
@@ -261,6 +272,18 @@ export function diffMeetings<C extends MeetingLike, P extends MeetingLike>(
   });
   for (const c of left) rows.push({ status: "removed", current: c, proposed: null, proposedIndex: -1 });
   return rows;
+}
+
+/** Give rows classified unchanged the live tags and note, so applying keeps the live wording. */
+export function preferLiveForSame<P extends MeetingLike & { note: string }>(
+  current: MeetingLike[],
+  proposed: P[]
+): P[] {
+  const rows = diffMeetings(current, proposed);
+  return proposed.map((p, i) => {
+    const { status, current: live } = rows[i];
+    return status === "unchanged" && live ? { ...p, tags: [...(live.tags ?? [])], note: live.note ?? "" } : p;
+  });
 }
 
 /** Sort by day and time of day, numbering sort_order from 0 within each day. */
