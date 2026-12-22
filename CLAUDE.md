@@ -16,6 +16,16 @@ Tenth Step link target: https://tenth-step-taupe.vercel.app (nav, footer, home c
 
 Deploy with `vercel --prod`. Git is not connected to Vercel.
 
+## Update from photo
+
+- A signed in member photographs the paper schedule at `/admin`, Claude reads it, the member checks and edits the result next to what is live, and only Apply writes to the database. Only the `meetings` and `announcements` tables are touched.
+- Routes (all check `isAdmin()` first): `POST /api/admin/photo/extract` (reads the photo, no writes), `POST /api/admin/photo/apply`, `POST /api/admin/photo/restore` (Undo).
+- Code: `lib/photo-plan.ts` (pure logic, tests in `tests/`, `npm test`), `lib/photo-extract.ts` (Claude call), `lib/photo-apply.ts` (database), `app/admin/(protected)/PhotoUpdate.tsx` (UI).
+- Hidden until `ANTHROPIC_API_KEY` is set in Vercel. `PHOTO_MODEL` overrides the model (default `claude-fable-5-2`).
+- Local testing: `PHOTO_EXTRACT_MOCK=1` returns a fixture instead of calling the API (ignored when `VERCEL_ENV` is `production`). `.env.local` points at the production database, so do not press Apply locally with it loaded.
+- Writes are insert then delete: new rows go in first and old rows are deleted by id only after that works, so a failure never leaves the table empty.
+- Anonymity: the reader is told never to output last names, phone numbers, emails or home addresses. Code also strips US phone numbers and emails (`scrubPersonalInfo`) from notes, titles and bodies, including ones typed on the review screen. Last names and addresses are a prompt rule only, so the person must still check before applying.
+
 ## Deploy
 
 - Vercel project: rtf-carrollton (git disconnected). Domain: https://rtfcarrollton.org (bought 2026-12-20 at Namecheap, nameservers on Vercel). Vercel alias https://rtf-carrollton.vercel.app still works (verified 2026-10-16).

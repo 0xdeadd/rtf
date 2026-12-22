@@ -11,6 +11,8 @@ import type {
   Meeting,
   MeetingNotice,
 } from "@/lib/data";
+import PhotoUpdate from "./PhotoUpdate";
+import { ghostBtn, inputCls, primaryBtn } from "./ui";
 
 type TabKey = "meetings" | "notices" | "announcements" | "events";
 
@@ -37,13 +39,6 @@ const ALL_TAGS = [
   "Men",
 ];
 const CATEGORIES = ["News", "Event", "Schedule", "General"];
-
-const inputCls =
-  "w-full rounded-lg border border-warm-gray bg-white px-3 py-3 text-base focus:outline-none focus:ring-2 focus:ring-amber";
-const primaryBtn =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-navy-dark text-white font-medium px-4 py-3 text-base hover:bg-navy transition-colors disabled:opacity-50";
-const ghostBtn =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg border border-warm-gray bg-white text-navy-dark font-medium px-4 py-3 text-sm hover:bg-warm-gray transition-colors";
 
 const today = () => new Date().toLocaleDateString("en-CA");
 
@@ -347,11 +342,12 @@ interface Props {
   announcements: Announcement[];
   events: GroupEvent[];
   errors: string[];
+  photoUpdate: boolean;
 }
 
 type Editing = { tab: TabKey; item: Meeting | MeetingNotice | Announcement | GroupEvent | null };
 
-export default function AdminDashboard({ meetings, notices, announcements, events, errors }: Props) {
+export default function AdminDashboard({ meetings, notices, announcements, events, errors, photoUpdate }: Props) {
   const router = useRouter();
   const [tab, setTab] = useState<TabKey>("meetings");
   const [editing, setEditing] = useState<Editing | null>(null);
@@ -487,6 +483,8 @@ export default function AdminDashboard({ meetings, notices, announcements, event
             </button>
           </div>
         )}
+
+        {photoUpdate && <PhotoUpdate />}
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6" role="tablist">
           {TABS.map((t) => (

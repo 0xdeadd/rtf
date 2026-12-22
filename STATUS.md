@@ -1,5 +1,12 @@
 # RTF site status
 
+## 2026-12-22 afternoon: "Update from photo" built
+- Admin page section: take or choose a photo of the paper schedule, Claude reads meetings and announcements, the person reviews and edits, then Apply. Undo after apply. Routes /api/admin/photo/{extract,apply,restore}, all behind the admin login. Code in lib/photo-*.ts and app/admin/(protected)/PhotoUpdate.tsx. Details in CLAUDE.md.
+- Hidden until ANTHROPIC_API_KEY is set. Clint created Console key "rtf-site" (never expires) and pasted it into Vercel Production himself on 12/22. Claude never saw the key. Model: claude-fable-5-2 by default, PHOTO_MODEL overrides.
+- Safety: nothing is written before Apply; meetings are inserted before the old rows are deleted; phone numbers and emails are stripped in code; last names are left out by the prompt only; an announcement already on the site defaults to not added.
+- Tested: 12 unit tests, lint, build, route auth and limits, and the screens in practice mode on localhost. NOT yet tested when this was written: a real Claude read, a real Apply against the database, a real phone.
+- Test image for the first real read: made-up schedule with Friday moved to 6:30 PM and a fake phone number (job temp folder, not in the repo).
+
 ## 2026-12-22 afternoon: EIN letter is probably lost; fallback plan
 - Derek does not have the IRS EIN letter; "Elaine might" (Clint expects it cannot be found).
 - I cannot fetch it from the web. IRS routes (irs.gov/businesses/employer-identification-number): call 800-829-4933, Mon to Fri 7am to 7pm, and request Letter 147C (caller must be someone the IRS has on file as authorized for the EIN; who that is for the group is UNKNOWN); or a digital CP575 through an IRS Business Tax Account (eligibility not checked). Delivery method of a 147C not documented on the pages read.

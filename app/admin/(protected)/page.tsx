@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/auth";
 import { supabaseAnon } from "@/lib/supabase";
+import { hasPhotoUpdate } from "@/lib/photo-extract";
 import type {
   Announcement,
   GroupEvent,
@@ -63,6 +64,7 @@ export default async function AdminPage() {
       announcements={announcements.rows}
       events={events.rows}
       errors={errors}
+      photoUpdate={hasPhotoUpdate()}
     />
   );
 }
