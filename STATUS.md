@@ -1,5 +1,10 @@
 # RTF site status
 
+## 2026-12-21: Stripe support case moved to email
+- Live agent Jon could not answer in chat, consulted a teammate, and is converting the case to email (goes to the address on the Stripe account; watch that thread). Open questions: (1) can the structure be set to unincorporated association, or which option to pick; (2) does the 1099-K use the group's EIN or the representative's SSN.
+- He asked for a screenshot of the form; the options were typed out instead and he accepted that. No EIN, SSN or bank numbers were shared.
+- NEXT: when Stripe's email answer arrives, finish activation (acct_1UonXTDf21hZvVGL, stopped at business type, nothing submitted). Legal name "ROAD TO FREEDOM". Ask Derek for the IRS EIN letter.
+
 ## 2026-12-21: Stripe docs check on business type
 - docs.stripe.com/connect/identity-verification: US business type "company" has a structure "unincorporated_association" (two or more people, no formal entity). Best match for the group. The dashboard activation form does NOT show it; asked support in the live chat how to get it set. No human had joined after about 13 minutes.
 - Stripe's tax ID guidance: the Nonprofit type is only for 501(c)(3) organizations. Do not pick Nonprofit.
