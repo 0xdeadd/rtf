@@ -120,6 +120,7 @@ export function scrubPersonalInfo(value: string): string {
 const wordsKey = (value: string) =>
   value
     .toLowerCase()
+    .replace(/&/g, " and ")
     .replace(/['\u2019]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();

@@ -246,3 +246,10 @@ test("preferLiveForSame keeps the live wording only on unchanged rows", () => {
   );
   assert.equal(proposed[1].note, "Discussion");
 });
+
+test("diffMeetings reads & as and, and an identical note as unchanged", () => {
+  const current = live(0, "5:45 PM", ["Open", "11th Step"], "11th Step Prayer and Meditation");
+  for (const note of ["11th Step Prayer & Meditation", "11th Step Prayer and Meditation"]) {
+    assert.deepEqual(status(current, m(0, "5:45 PM", ["Open", "11th Step"], note)), ["unchanged"], note);
+  }
+});
