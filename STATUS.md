@@ -1,5 +1,10 @@
 # RTF site status
 
+## 2026-12-21 later: account name and IRS check
+- Derek: the name printed on the group's checks is "ROAD TO FREEDOM" (no "Group"). Use that exact name as the legal name in Stripe.
+- IRS Tax Exempt Organization Search (all databases, by organization name "Road To Freedom", state Georgia): NO results. So there is no 501(c)(3) determination on record under that name (name search only; not searched by EIN, and a different registered name is possible, so unverified beyond that).
+- Consequence: Stripe's "Nonprofit organization" option is labelled "with 501(c)(3) status" and Stripe may ask for a determination letter the group cannot produce. Business type still undecided; options put to Clint: ask Stripe support which type an unincorporated association with its own EIN should use (Claude's recommendation), or pick Nonprofit and handle a document request if it comes.
+
 ## 2026-12-21: Derek delivered the EIN and bank numbers
 - Clint sent a photo: the group HAS an EIN, and a check from the group account at Synovus Bank shows the routing and account numbers. The numbers are deliberately NOT written here or anywhere in the project (this file syncs to Drive). Clint has the photo; Claude does not type or store them.
 - Stripe live activation started for acct_1UonXTDf21hZvVGL: chose "Create a new account" (no reuse of Color Pop or personal details). STOPPED at the business type step. Stripe's choices: Unregistered business (sole proprietor), Registered business (LLC, partnership, corporation only), Nonprofit organization (labelled 501(c)(3)), Government. No "unincorporated association" option. Waiting on Clint's pick.
