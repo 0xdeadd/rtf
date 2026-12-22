@@ -1,5 +1,11 @@
 # RTF site status
 
+## 2026-12-22 afternoon: photo reader tuned and verified on production
+- Three rounds of fixes deployed (latest e4cb6c3): Same rows keep live wording; page-wide statements ("all open, 1 hour") no longer copied into notes; each meeting's full line wording kept in its note; "&" equals "and".
+- Final test read on production with the made-up image: 8 meetings Same, Friday 6:30 PM Added, Friday 5:45 PM listed as Removed, two announcements read, fake last name and phone number left out with warnings. About 25 seconds. Test proposal discarded with Start over; NOTHING applied; live schedule unchanged (9 meetings incl. Tuesday 9:45 AM).
+- Still untested: a real Apply and Undo against the database, a real photographed (not rendered) page, handwriting, a real phone. Plan: Clint photographs the real paper schedule tonight and we do the first Apply together.
+- Branch worktree-photo-update is merged; its worktree folder is still on disk for tonight's fixes. Delete after the real-paper test.
+
 ## 2026-12-22 later: first real photo read, Stripe still pending
 - Photo feature merged and deployed (9ef530d). First REAL read on production with a made-up test image: about 20 seconds, caught the changed Friday time, both announcements, and left out a fake last name and phone number with warnings. Nothing applied. Found: unchanged rows were wrongly badged "Changed"; fix made on branch worktree-photo-update (not yet deployed when written), plus "Same" rows keep the live wording.
 - Clint saved the admin password into 1Password on 12/22.
