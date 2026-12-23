@@ -1,5 +1,10 @@
 # RTF site status
 
+## 2026-12-23 12:21 PM: Stripe check
+- No new email from Stripe Support (case sco_Vr14aWiKlczt0M) since Sheilan's 12/22 12:16 AM message; only Ken's chat transcript and an automated reminder. Activation form unchanged. 48-hour mark is about 12:16 AM Thu 12/24.
+- Derek has not replied to the bank statement request (sent 12/22 10:35 AM).
+- 12/22 evening: Clint tried the photo button on the handwritten December wall calendar. Nothing was applied. That paper is a month calendar of handwritten dated entries, not a weekly list; the real problem is illegible handwriting. Proposed a typed sign-up calendar behind a group passcode, with the photo reader as a one-time import. Waiting on Clint: what people write in the boxes, the full-size photo, whether members would use phones. Nothing built.
+
 ## 2026-12-22 late afternoon: Stripe status check by live chat
 - Activation form re-checked: still the original four business types, nothing preselected. Change NOT applied.
 - Live chat agent Ken: Stripe's internal team is still working the case; case id sco_Vr14aWiKlczt0M; updates come by email in the existing thread; reply to that email to ask for status. Timeframe per Ken: that team normally answers within 24 to 48 hours (so by about the night of 12/23), sometimes sooner. He could not add to the case itself but said he would note that we reached out 12/22.
