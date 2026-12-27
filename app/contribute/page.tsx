@@ -11,10 +11,39 @@ import {
   isTestLink,
 } from "@/lib/contribute";
 
+const title = "7th Tradition | RTF";
+const description =
+  "Contribute to the Road To Freedom Group by debit card. A.A. members only. You choose the amount.";
+
+const shareTitle = "7th Tradition | Road To Freedom Group";
+const shareDescription =
+  "Contribute to the Road To Freedom Group by card, one time or monthly. A.A. members only. You choose the amount.";
+const shareImage = {
+  url: "https://rtfcarrollton.org/og-contribute.png",
+  width: 1200,
+  height: 630,
+  alt: "Road To Freedom Group 7th Tradition: give by card, Apple Pay or Google Pay",
+};
+
+// Page level openGraph replaces the layout's object, so siteName and locale are repeated.
 export const metadata: Metadata = {
-  title: "7th Tradition | RTF",
-  description:
-    "Contribute to the Road To Freedom Group by debit card. A.A. members only. You choose the amount.",
+  title,
+  description,
+  openGraph: {
+    title: shareTitle,
+    description: shareDescription,
+    url: "https://rtfcarrollton.org/contribute",
+    siteName: "Road To Freedom Group",
+    type: "website",
+    locale: "en_US",
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: shareTitle,
+    description: shareDescription,
+    images: [shareImage],
+  },
 };
 
 export default function ContributePage() {
