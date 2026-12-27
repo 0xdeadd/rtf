@@ -1,5 +1,16 @@
 # RTF site status
 
+## 2026-12-27 midday: fee guidance, monthly contributions, portal (Clint: "do 1 through 3")
+- Why: card fee is 2.9% plus 30 cents per payment; a $1 gift nets 67 cents.
+- One-time link now opens at a suggested $5 (member can change it). No minimum set.
+- Four monthly subscription links created on the live Stripe account, all Active: $10 https://buy.stripe.com/eVq5kDdS96V421FckU3F601 , $20 https://buy.stripe.com/aFa28r15ncfoaybckU3F602 , $50 https://buy.stripe.com/fZu8wPaFXbbkdKnbgQ3F604 , $100 https://buy.stripe.com/5kQdR9bK17Z89u7ckU3F603 .
+- Stripe customer portal activated so members can change or cancel themselves: https://billing.stripe.com/p/login/dRm3cvcO5a7gfSvacM3F600 . Cancellation on (end of billing period), "why are you cancelling" survey turned off.
+- Site (0676944, deployed): /contribute shows the fee note, a "Give monthly" block with the four buttons and the change-or-cancel link; print sheet has a fee line. Vercel Production vars NEXT_PUBLIC_CONTRIBUTE_MONTHLY and NEXT_PUBLIC_CONTRIBUTE_PORTAL_URL set. Verified live: every link returns 200, screenshot checked.
+- Zelle: page support is built but hidden until NEXT_PUBLIC_ZELLE_TO is set. Waiting on Derek (text drafted in drafts.md, not sent).
+- UNVERIFIED: Stripe may charge an extra Billing fee (about 0.5 to 0.7 percent, from memory) on subscription payments on top of the card fee. No monthly payment has been tested with a real card.
+- Clint's personal Link wallet still uses his old technolo.co email; link.com is blocked for Claude, Clint to change it himself.
+- Still open: Derek to confirm the first deposit after 1/3/27; payout schedule not checked; receipt emails not checked; checkout branding not set; who else gets Stripe access; handwritten calendar sign-up idea.
+
 ## 2026-12-27: first real contribution succeeded
 - Clint paid a real $1.00 through the live link (Link wallet, his card). Stripe shows it Succeeded (pi_3UrJfxDf21hZvVGL2YekxhnU). Fee 33 cents; $0.67 "Incoming", available January 3, 2027.
 - NOT yet verified: that the money actually reaches the Synovus account (first payout after 1/3/27; Derek to confirm), and whether payouts go out automatically or need the "Pay out" button (payout schedule not checked).
