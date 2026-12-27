@@ -1,5 +1,9 @@
 # RTF site status
 
+## 2026-12-27: monthly treasurer report (decided, not built)
+- Clint: Derek (treasurer) should get an automated Stripe report by email every month. Text asking Derek for his email address drafted in drafts.md, not sent.
+- Not built yet. Open design points: totals only (contributions count, gross, fees, net, payouts to Synovus) with no contributor names, for anonymity (Claude's suggestion, Clint to confirm); how it is sent (Stripe's own scheduled report emails need Derek as a Stripe team member; otherwise a small monthly job using a restricted read-only Stripe key and an email sender).
+
 ## 2026-12-27 midday: fee guidance, monthly contributions, portal (Clint: "do 1 through 3")
 - Why: card fee is 2.9% plus 30 cents per payment; a $1 gift nets 67 cents.
 - One-time link now opens at a suggested $5 (member can change it). No minimum set.
