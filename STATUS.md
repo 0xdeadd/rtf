@@ -1,5 +1,10 @@
 # RTF site status
 
+## 2026-12-27: first real contribution succeeded
+- Clint paid a real $1.00 through the live link (Link wallet, his card). Stripe shows it Succeeded (pi_3UrJfxDf21hZvVGL2YekxhnU). Fee 33 cents; $0.67 "Incoming", available January 3, 2027.
+- NOT yet verified: that the money actually reaches the Synovus account (first payout after 1/3/27; Derek to confirm), and whether payouts go out automatically or need the "Pay out" button (payout schedule not checked).
+- Privacy note: the Stripe dashboard shows each payer's name and email to whoever can log in (currently only Clint).
+
 ## 2026-12-27 about 11 AM: REAL PAYMENTS ARE LIVE
 - Stripe finished its review within the hour: account status "Verified", no active tasks, Payments and Payouts Active.
 - Payout bank account added by Clint (he typed the numbers and accepted the Direct Debit authorization): Synovus Bank, account ending 3948. Shows as the default USD payout account.
