@@ -1,5 +1,9 @@
 # RTF site status
 
+## 2026-12-27 late: /contribute has its own link preview
+
+- New 7th Tradition preview card (public/og-contribute.png) and page-level Open Graph tags, deployed and checked live (commit 41ff2c8). Group text draft is in drafts.md, to be sent with the link https://rtfcarrollton.org/contribute. Not yet seen in a real iMessage thread.
+
 ## 2026-12-27 night: treasurer report WORKING end to end (test sent to Clint)
 
 - Stripe restricted key rtf-report (Read: Balance, Payouts, Subscriptions) saved as STRIPE_REPORT_KEY. Resend: rtfcarrollton.org added to Clint's existing Resend account and verified (4 DNS records in Vercel DNS: resend._domainkey TXT, rsend and send CNAME to forge.rmta.net, _dmarc TXT p=none); key rtf-report (sending only, that domain) saved as RESEND_API_KEY.
