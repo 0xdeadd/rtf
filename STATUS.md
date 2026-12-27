@@ -3,7 +3,7 @@
 ## 2026-12-27 night: treasurer report WORKING end to end (test sent to Clint)
 
 - Stripe restricted key rtf-report (Read: Balance, Payouts, Subscriptions) saved as STRIPE_REPORT_KEY. Resend: rtfcarrollton.org added to Clint's existing Resend account and verified (4 DNS records in Vercel DNS: resend._domainkey TXT, rsend and send CNAME to forge.rmta.net, _dmarc TXT p=none); key rtf-report (sending only, that domain) saved as RESEND_API_KEY.
-- REPORT_FROM = reports@rtfcarrollton.org. REPORT_TO and REPORT_REPLY_TO = Clint for now. NEXT: after Clint approves the test email, switch REPORT_TO to Derek (address in drafts.md) and redeploy.
+- REPORT_FROM = reports@rtfcarrollton.org. REPORT_TO and REPORT_REPLY_TO = Clint for now. DECISION (Clint 12/27): do NOT send to Derek yet; a $1 month with a 33 cent fee looks bad. Report keeps going to Clint only. Switch REPORT_TO to Derek (address in drafts.md) and redeploy only when Clint says, once real contributions are in.
 - Dry run for December matched real data (1 contribution, $1.00, fee $0.33, net $0.67). Real send returned sent:true.
 - CRON_SECRET was rotated during testing; the value is not saved anywhere outside Vercel (Vercel sends it to the cron by itself). To test by hand again, rotate it again.
 - First scheduled run: 2027-01-01 14:00 UTC. A real cron fire is still unverified.
