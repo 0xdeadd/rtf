@@ -1,5 +1,14 @@
 # RTF site status
 
+## 2026-12-27 about 11 AM: REAL PAYMENTS ARE LIVE
+- Stripe finished its review within the hour: account status "Verified", no active tasks, Payments and Payouts Active.
+- Payout bank account added by Clint (he typed the numbers and accepted the Direct Debit authorization): Synovus Bank, account ending 3948. Shows as the default USD payout account.
+- Live payment link ACTIVE: https://buy.stripe.com/dRm3cvcO5a7gfSvacM3F600 (plink_1UrJVEDf21hZvVGL6SMgZNOB), customer chooses amount, title "7th Tradition".
+- Vercel Production NEXT_PUBLIC_CONTRIBUTE_URL switched from the sandbox link to the live link and deployed. Verified: rtfcarrollton.org/give redirects (307) to the live link, /contribute shows the live link, the "Demo only" notice is gone, live payment page returns 200 with no Sandbox badge. The printed QR sheet (encodes /give) now leads to the real payment page.
+- Live payment methods: Cards, Apple Pay, Google Pay, Link ON (Clint wants Link kept, 12/27). Amazon Pay, Klarna off. Cash App Pay is INELIGIBLE: Stripe says the category "Civic, fraternal, or social associations" is on Cash App Pay's prohibited business list. Crypto and Afterpay also ineligible. A few foreign-only methods are on but do not show to US members.
+- NOT yet done: a real $1 test contribution and confirming it reaches the Synovus account (Clint to pay, Derek to confirm the deposit); receipt email setting not checked; checkout branding not set; Zelle idea for Derek; bank statement no longer needed unless Stripe asks later.
+- Site copy still says Cash App is not mentioned anywhere, so no copy change needed. 7th Tradition page says the statement shows "RTF GROUP", which matches the descriptor set.
+
 ## 2026-12-27 late morning: Stripe activation SUBMITTED, under review
 - Clint typed the EIN and his own representative details and clicked "Agree and submit" himself. Account acct_1UonXTDf21hZvVGL is now a live account: legal name ROAD TO FREEDOM, Unincorporated Association, public name Road To Freedom Group, Log Cabin address, category Civic/fraternal/social associations, statement descriptor "RTF GROUP", support phone = Clint's mobile (not shown on receipts), no owners, paid add-ons all off (Radar Lite free tier).
 - Stripe banner: "Review in progress. Some capabilities are paused while we review your information. This takes 2 to 3 days." Account status tasks, both "In review": ID number for the representative, and a valid business URL. Payments and payouts PAUSED until review ends.
