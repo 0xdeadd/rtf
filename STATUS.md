@@ -1,5 +1,8 @@
 # RTF site status
 
+## 2026-12-27: looked for Derek Chance's email address, not found
+- Clint thought a Claude referral might show it. Finding: the referral link went to Derek by TEXT on 2026-08-10, not by email, so no address was captured. Gmail has no mail to or from Derek Chance. The "Derek" in Gmail is Derek Burns (technolo.co), a different person: do NOT use those addresses. Derek's iMessage thread contains no email address. Not checked: the cp133723 and iCloud mailboxes, and Contacts. Ask Derek (combined text in drafts.md).
+
 ## 2026-12-27: monthly treasurer report (decided, not built)
 - Clint: Derek (treasurer) should get an automated Stripe report by email every month. Text asking Derek for his email address drafted in drafts.md, not sent.
 - Not built yet. Open design points: totals only (contributions count, gross, fees, net, payouts to Synovus) with no contributor names, for anonymity (Claude's suggestion, Clint to confirm); how it is sent (Stripe's own scheduled report emails need Derek as a Stripe team member; otherwise a small monthly job using a restricted read-only Stripe key and an email sender).
