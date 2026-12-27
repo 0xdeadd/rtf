@@ -1,5 +1,21 @@
 # RTF site status
 
+## 2026-12-27 late morning: Stripe activation SUBMITTED, under review
+- Clint typed the EIN and his own representative details and clicked "Agree and submit" himself. Account acct_1UonXTDf21hZvVGL is now a live account: legal name ROAD TO FREEDOM, Unincorporated Association, public name Road To Freedom Group, Log Cabin address, category Civic/fraternal/social associations, statement descriptor "RTF GROUP", support phone = Clint's mobile (not shown on receipts), no owners, paid add-ons all off (Radar Lite free tier).
+- Stripe banner: "Review in progress. Some capabilities are paused while we review your information. This takes 2 to 3 days." Account status tasks, both "In review": ID number for the representative, and a valid business URL. Payments and payouts PAUSED until review ends.
+- LIVE payment link copied from sandbox: https://buy.stripe.com/dRm3cvcO5a7gfSvacM3F600 (plink_1UrJVEDf21hZvVGL6SMgZNOB), status Paused by Stripe pending review. Do NOT point the site at it until Stripe un-pauses it. Site /give still uses the sandbox link with the Demo notice.
+- Live payment methods trimmed: Amazon Pay, Klarna, Crypto disabled; Google Pay enabled; Apple Pay on; Cards and Cash App Pay "Pending approval". Link still enabled (to turn off). Foreign-only methods pending/irrelevant.
+- NOT done: bank account for payouts (Clint types routing and account numbers under Settings, Linked accounts). Bank statement from Derek still not received.
+- Members asked for Venmo and maybe Zelle. Stripe's live payment method list has neither Venmo, PayPal nor Zelle. Options noted for Clint: Zelle through the group's Synovus account (ask Derek), group Venmo account. Undecided.
+- STATUS commits since 12/27 morning are uncommitted if git signing still fails (1Password locked).
+
+## 2026-12-27 morning: Stripe set the account type; activation under way
+- Stripe Support (Illumi), 12/25 3:36 AM ET, same email thread: account acct_1UonXTDf21hZvVGL is now Legal Entity "Company", structure "Unincorporated association". 1099 reporting uses the company's tax details. Enter legal name and EIN exactly as on the IRS paperwork.
+- Activation form confirmed: "Select business type" shows done, structure reads "Unincorporated Association". Chose "Create a new account" (no Color Pop reuse). Now on Tax details. Legal business name filled as "ROAD TO FREEDOM" (the name on the checks; the exact IRS name is UNVERIFIED since the EIN letter is lost). EIN field left for Clint to type. Nothing submitted yet.
+- Remaining steps in the form: Business details, Account representative (Clint), Business owners, Products or services, Public details, Statement descriptor, then extras and bank, then Review and submit.
+- Derek: still no reply about the bank statement (asked 12/22). No messages since.
+- Site up; /give still points at the sandbox link.
+
 ## 2026-12-23 12:21 PM: Stripe check
 - No new email from Stripe Support (case sco_Vr14aWiKlczt0M) since Sheilan's 12/22 12:16 AM message; only Ken's chat transcript and an automated reminder. Activation form unchanged. 48-hour mark is about 12:16 AM Thu 12/24.
 - Derek has not replied to the bank statement request (sent 12/22 10:35 AM).
