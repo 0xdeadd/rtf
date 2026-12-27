@@ -1,5 +1,14 @@
 # RTF site status
 
+## 2026-12-27 night: treasurer report WORKING end to end (test sent to Clint)
+
+- Stripe restricted key rtf-report (Read: Balance, Payouts, Subscriptions) saved as STRIPE_REPORT_KEY. Resend: rtfcarrollton.org added to Clint's existing Resend account and verified (4 DNS records in Vercel DNS: resend._domainkey TXT, rsend and send CNAME to forge.rmta.net, _dmarc TXT p=none); key rtf-report (sending only, that domain) saved as RESEND_API_KEY.
+- REPORT_FROM = reports@rtfcarrollton.org. REPORT_TO and REPORT_REPLY_TO = Clint for now. NEXT: after Clint approves the test email, switch REPORT_TO to Derek (address in drafts.md) and redeploy.
+- Dry run for December matched real data (1 contribution, $1.00, fee $0.33, net $0.67). Real send returned sent:true.
+- CRON_SECRET was rotated during testing; the value is not saved anywhere outside Vercel (Vercel sends it to the cron by itself). To test by hand again, rotate it again.
+- First scheduled run: 2027-01-01 14:00 UTC. A real cron fire is still unverified.
+- Local main still ahead of origin/main (not pushed to main).
+
 ## 2026-12-27 evening: monthly treasurer report built and deployed (not sending yet)
 
 - Built: totals-only monthly email (no names), Vercel cron on the 1st at 14:00 UTC, route /api/cron/treasurer-report. Details in CLAUDE.md "Monthly treasurer report".
