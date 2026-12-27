@@ -1,5 +1,12 @@
 # RTF site status
 
+## 2026-12-27 afternoon: Derek answered. NEXT SESSION START HERE
+- Clint sent the combined text. Derek replied with his email address (stored in drafts.md, which is gitignored; not repeated here) and said he does not know if an email is associated with the account, which Claude reads as: Zelle is not set up on the Synovus account yet (unconfirmed).
+- TO DO after the compact, per Clint ("take care of this"):
+  1. Monthly treasurer report to Derek's address. Clint has NOT yet answered the two design questions: totals only with no contributor names (Claude's recommendation), and delivery by a small monthly job with a read-only Stripe key (recommended) versus adding Derek to Stripe as view-only. Show the plan, get his pick, then build. A restricted Stripe key must be created by Clint himself.
+  2. Zelle: Derek needs to ask Synovus to enable Zelle for the group account and report the email or phone it is tied to. Draft him a short follow-up. Then set NEXT_PUBLIC_ZELLE_TO in Vercel Production and deploy.
+- Still open from before: deposit check after 1/3/27; real monthly sign-up untested; Stripe subscription fee unverified; photo button untested on a real photographed page; wall calendar sign-up idea waiting on Clint; Clint's Link wallet email; worktree and branch worktree-photo-update merged and safe to delete; checkout branding and receipt emails not set.
+
 ## 2026-12-27: looked for Derek Chance's email address, not found
 - Clint thought a Claude referral might show it. Finding: the referral link went to Derek by TEXT on 2026-08-10, not by email, so no address was captured. Gmail has no mail to or from Derek Chance. The "Derek" in Gmail is Derek Burns (technolo.co), a different person: do NOT use those addresses. Derek's iMessage thread contains no email address. Not checked: the cp133723 and iCloud mailboxes, and Contacts. Ask Derek (combined text in drafts.md).
 
