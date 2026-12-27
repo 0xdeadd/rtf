@@ -1,5 +1,9 @@
 # RTF site status
 
+## 2026-12-27 late: map pin fixed
+
+- Clint: Google put the "901 S Park St C" pin on the wrong building. The group meets upstairs, second floor above Boss Cigars (green roof building). Site directions link and embedded map now use that building's coordinates (33.5644592,-85.0763517, from the Boss Cigars Google Maps listing); contact page and footer say "upstairs, above Boss Cigars". Deployed (commit 7c27e8c). Open: is "Suite C" itself right, and Google's own pin for the address is still wrong (would need a "Suggest an edit" on Google Maps).
+
 ## 2026-12-27 late: /contribute has its own link preview
 
 - New 7th Tradition preview card (public/og-contribute.png) and page-level Open Graph tags, deployed and checked live (commit 41ff2c8). Group text draft is in drafts.md, to be sent with the link https://rtfcarrollton.org/contribute. Not yet seen in a real iMessage thread.
