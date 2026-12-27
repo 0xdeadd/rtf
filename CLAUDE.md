@@ -46,3 +46,14 @@ Deploy with `vercel --prod`. Git is not connected to Vercel.
 - Pages: `/contribute` and `/contribute/print` (QR sheet, letter size). Config in `lib/contribute.ts` (https URLs only).
 
 Monthly and Zelle: both are optional, hidden when unset, only appear while the card page is on, and need a redeploy after a change. `NEXT_PUBLIC_CONTRIBUTE_MONTHLY` (`10=https://...,20=https://...`, up to 4) adds "Give monthly" buttons. `NEXT_PUBLIC_CONTRIBUTE_PORTAL_URL` adds the change or cancel link. `NEXT_PUBLIC_ZELLE_TO` shows the Zelle address on the page and the print sheet. The page also carries a short card fee note.
+
+## Monthly treasurer report
+
+- On the 1st of each month the treasurer gets an email about the previous calendar month of Stripe activity (Eastern time). Totals only: never add, fetch or log contributor names, emails, card details or per person lines. Stripe responses are cut to amounts, types, dates and statuses in the fetch layer.
+- Files: `app/api/cron/treasurer-report/route.ts`, `lib/treasurer-report.ts` (pure logic, `tests/treasurer-report.test.mts`), `lib/stripe-report.ts`, `lib/send-email.ts` (Resend), `vercel.json` (cron).
+- Env vars in Vercel: `CRON_SECRET`, `STRIPE_REPORT_KEY`, `RESEND_API_KEY`, `REPORT_FROM`, `REPORT_TO` (comma separated allowed), optional `REPORT_REPLY_TO`. Changes need a redeploy.
+- `STRIPE_REPORT_KEY` is a restricted key with Read on Balance, Payouts and Subscriptions, and None on everything else.
+- Resend needs the sending domain verified (DKIM and SPF records in Vercel DNS; copy the values from the Resend dashboard).
+- Schedule: `0 14 1 * *` (14:00 UTC on the 1st; on the Hobby plan Vercel may run it any time within that hour). Vercel sends `Authorization: Bearer $CRON_SECRET`. No retry on failure, so check the cron log and resend with `?month=`.
+- Dry run (returns the totals and email as JSON, sends nothing; all the required env vars must be set): `curl -H "Authorization: Bearer $CRON_SECRET" "https://rtfcarrollton.org/api/cron/treasurer-report?dry=1"`. Add `&month=YYYY-MM` for a specific month. The same URL without `dry=1` sends.
+- The monthly contributor count is the number active when the report runs, not at month end.
