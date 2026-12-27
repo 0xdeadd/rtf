@@ -1,5 +1,14 @@
 # RTF site status
 
+## 2026-12-27 evening: monthly treasurer report built and deployed (not sending yet)
+
+- Built: totals-only monthly email (no names), Vercel cron on the 1st at 14:00 UTC, route /api/cron/treasurer-report. Details in CLAUDE.md "Monthly treasurer report".
+- Deployed to production from local main (commit c2432a3). Branch worktree-treasurer-report pushed; local main is ahead of origin/main by that commit (not pushed to main yet).
+- CRON_SECRET set in Vercel Production. Live route returns 401 without it (checked).
+- NOT done, needs Clint: (1) Stripe restricted key, Read on Balance, Payouts, Subscriptions, pasted into Vercel as STRIPE_REPORT_KEY. (2) Resend account, verify rtfcarrollton.org (3 DNS records in Vercel DNS, I can add them), key pasted as RESEND_API_KEY. Then I set REPORT_FROM and REPORT_TO (Clint first for a test, then Derek; address is in drafts.md), redeploy, dry run, test send.
+- Unverified: nothing has run against real Stripe data, a real Resend send, or a real cron fire. Monthly giver count is active subscriptions at run time.
+- Zelle follow-up text to Derek drafted in drafts.md, not sent as far as I know.
+
 ## 2026-12-27 afternoon: Derek answered. NEXT SESSION START HERE
 - Clint sent the combined text. Derek replied with his email address (stored in drafts.md, which is gitignored; not repeated here) and said he does not know if an email is associated with the account, which Claude reads as: Zelle is not set up on the Synovus account yet (unconfirmed).
 - TO DO after the compact, per Clint ("take care of this"):
