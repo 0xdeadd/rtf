@@ -1,5 +1,9 @@
 # RTF site status
 
+## 2026-12-27 late: first real contributions
+
+- First real monthly sign-up ($50 a month) is Active in Stripe and its first payment Succeeded via Apple Pay. A real one-time $5 Apple Pay gift also Succeeded. So monthly sign-up and Apple Pay are now verified working. Three payments total so far ($56.00). Still unverified: a deposit landing at Synovus, the second-month renewal charge, exact subscription fee.
+
 ## 2026-12-27 late: map pin fixed
 
 - Clint: Google put the "901 S Park St C" pin on the wrong building. The group meets upstairs, second floor above Boss Cigars (green roof building). Site directions link and embedded map now use that building's coordinates (33.5644592,-85.0763517, from the Boss Cigars Google Maps listing); contact page and footer say "upstairs, above Boss Cigars". Deployed (commit 7c27e8c). Open: is "Suite C" itself right, and Google's own pin for the address is still wrong (would need a "Suggest an edit" on Google Maps).
