@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const DIRECTIONS_URL =
-  "https://www.google.com/maps/dir/?api=1&destination=901+South+Park+St+Suite+C+Carrollton+GA+30117";
+  "https://www.google.com/maps/dir/?api=1&destination=33.5644592,-85.0763517";
 
 export default function ContactPage() {
   return (
@@ -41,6 +41,10 @@ export default function ContactPage() {
                   <address className="not-italic text-text-muted text-sm leading-relaxed">
                     Log Cabin, 901 South Park St, Suite C, Carrollton, GA 30117
                   </address>
+                  <p className="mt-1 text-text-muted text-sm leading-relaxed">
+                    We meet upstairs, on the second floor above Boss Cigars
+                    (the building with the green roof).
+                  </p>
                   <a
                     href={DIRECTIONS_URL}
                     target="_blank"
@@ -97,7 +101,7 @@ export default function ContactPage() {
             <div className="rounded-xl overflow-hidden border border-warm-gray shadow-sm">
               <iframe
                 title="Log Cabin location on Google Maps"
-                src="https://www.google.com/maps?q=901+South+Park+St+Suite+C+Carrollton+GA+30117&output=embed"
+                src="https://www.google.com/maps?q=33.5644592,-85.0763517&z=18&output=embed"
                 width="100%"
                 height="300"
                 style={{ border: 0 }}

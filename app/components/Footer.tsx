@@ -26,6 +26,7 @@ export default function Footer() {
               <span>
                 Log Cabin<br />
                 901 South Park St, Suite C<br />
+                Upstairs, above Boss Cigars<br />
                 Carrollton, GA 30117
               </span>
             </address>
