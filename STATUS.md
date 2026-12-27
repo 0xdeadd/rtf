@@ -1,5 +1,11 @@
 # RTF site status
 
+## 2026-12-27 late: report recipients set
+
+- Clint lifted the hold: REPORT_TO now = Derek, Scott (GSR), and Clint (addresses only in drafts.md and Vercel). Redeployed. Nothing was sent by this change; the first report they get is the scheduled 2027-01-01 run covering December. A real cron fire is still unverified, so check Clint's inbox on Jan 1.
+- Report stays totals only. Names (first name, last initial) are being built as an OFF-by-default switch REPORT_SHOW_NAMES (branch worktree-report-names, in progress); turning it on is a Group Conscience call and also needs Charges read added to the Stripe key.
+- STATUS edits from here are uncommitted until the report-names worktree session exits.
+
 ## 2026-12-27 late: first real contributions
 
 - First real monthly sign-up ($50 a month) is Active in Stripe and its first payment Succeeded via Apple Pay. A real one-time $5 Apple Pay gift also Succeeded. So monthly sign-up and Apple Pay are now verified working. Three payments total so far ($56.00). Still unverified: a deposit landing at Synovus, the second-month renewal charge, exact subscription fee.
