@@ -49,10 +49,12 @@ Monthly and Zelle: both are optional, hidden when unset, only appear while the c
 
 ## Monthly treasurer report
 
-- On the 1st of each month the treasurer gets an email about the previous calendar month of Stripe activity (Eastern time). Totals only: never add, fetch or log contributor names, emails, card details or per person lines. Stripe responses are cut to amounts, types, dates and statuses in the fetch layer.
+- On the 1st of each month the treasurer gets an email about the previous calendar month of Stripe activity (Eastern time). Totals only by default. Never add, fetch or log emails, card details or full last names. Stripe responses are cut to the fields the report uses in the fetch layer.
+- Names switch: `REPORT_SHOW_NAMES` (default off). Only when it is exactly `1` does the route read `/v1/charges` and the email list each contribution by first name and last initial (group decision 2026-12-27), with a line asking to keep the report among trusted servants. Anything else means totals only and no charges read. A name that is missing, has an `@` or a digit, or is typed "Last, First" shows as "Name not given". Monthly is flagged by the charge's `invoice` field (old API versions) or a description starting with "Subscription".
+- If the names switch is on but the key cannot read charges (403), the report still goes out with totals and the line "Contribution list unavailable (the report key needs Charges read access)." The dry run shows `showNames` and `contributionsAvailable`.
 - Files: `app/api/cron/treasurer-report/route.ts`, `lib/treasurer-report.ts` (pure logic, `tests/treasurer-report.test.mts`), `lib/stripe-report.ts`, `lib/send-email.ts` (Resend), `vercel.json` (cron).
-- Env vars in Vercel: `CRON_SECRET`, `STRIPE_REPORT_KEY`, `RESEND_API_KEY`, `REPORT_FROM`, `REPORT_TO` (comma separated allowed), optional `REPORT_REPLY_TO`. Changes need a redeploy.
-- `STRIPE_REPORT_KEY` is a restricted key with Read on Balance, Payouts and Subscriptions, and None on everything else.
+- Env vars in Vercel: `CRON_SECRET`, `STRIPE_REPORT_KEY`, `RESEND_API_KEY`, `REPORT_FROM`, `REPORT_TO` (comma separated allowed), optional `REPORT_REPLY_TO` and `REPORT_SHOW_NAMES`. Changes need a redeploy.
+- `STRIPE_REPORT_KEY` is a restricted key with Read on Balance, Payouts and Subscriptions, and None on everything else. With `REPORT_SHOW_NAMES=1` it also needs Read on "Charges and Refunds" (API permission `charge_read`; the dashboard label is from third party guides, unverified).
 - Resend needs the sending domain verified (DKIM and SPF records in Vercel DNS; copy the values from the Resend dashboard).
 - Schedule: `0 14 1 * *` (14:00 UTC on the 1st; on the Hobby plan Vercel may run it any time within that hour). Vercel sends `Authorization: Bearer $CRON_SECRET`. No retry on failure, so check the cron log and resend with `?month=`.
 - Dry run (returns the totals and email as JSON, sends nothing; all the required env vars must be set): `curl -H "Authorization: Bearer $CRON_SECRET" "https://rtfcarrollton.org/api/cron/treasurer-report?dry=1"`. Add `&month=YYYY-MM` for a specific month. The same URL without `dry=1` sends.

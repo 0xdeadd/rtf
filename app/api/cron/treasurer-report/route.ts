@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { sendEmail } from "@/lib/send-email";
-import { countActiveMonthly, fetchBalanceTransactions, fetchPayouts } from "@/lib/stripe-report";
-import { monthRange, previousMonthRange, renderEmail, summarize } from "@/lib/treasurer-report";
+import { countActiveMonthly, fetchBalanceTransactions, fetchCharges, fetchPayouts } from "@/lib/stripe-report";
+import { loadCharges, monthRange, previousMonthRange, renderEmail, showNames, summarize } from "@/lib/treasurer-report";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -27,17 +27,31 @@ export async function GET(request: NextRequest) {
   }
   const range = match ? monthRange(Number(match[1]), Number(match[2])) : previousMonthRange(new Date());
 
+  const names = showNames(process.env.REPORT_SHOW_NAMES);
+
   try {
-    const [transactions, payouts, active] = await Promise.all([
+    const [transactions, payouts, active, { charges, unavailable }] = await Promise.all([
       fetchBalanceTransactions(range),
       fetchPayouts(range),
       countActiveMonthly(),
+      loadCharges(names, () => fetchCharges(range)),
     ]);
-    const summary = { label: range.label, ...summarize(transactions, payouts, active) };
+    const summary = {
+      label: range.label,
+      ...summarize(transactions, payouts, active, charges),
+      ...(unavailable ? { contributionsUnavailable: true } : {}),
+    };
     const email = renderEmail(summary);
 
     if (params.get("dry") === "1") {
-      return NextResponse.json({ sent: false, month: range.month, summary, email });
+      return NextResponse.json({
+        sent: false,
+        month: range.month,
+        showNames: names,
+        contributionsAvailable: charges !== undefined,
+        summary,
+        email,
+      });
     }
 
     // Vercel can fire one scheduled run twice. The key stops a second email for 24 hours.

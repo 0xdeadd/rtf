@@ -1,5 +1,6 @@
-// Pure logic for the monthly treasurer report. No network, totals only.
-// Never add contributor names, emails, card details or per person lines.
+// Pure logic for the monthly treasurer report. No network.
+// Totals only, unless REPORT_SHOW_NAMES=1: then each contribution is listed by first name
+// and last initial. Never a full last name, an email address or card details.
 
 const ZONE = "America/New_York";
 
@@ -12,6 +13,39 @@ export type BalanceTransaction = {
 };
 
 export type Payout = { arrival_date: number; amount: number; status: string };
+
+/** The only fields of a Stripe charge that leave the fetch layer. */
+export type Charge = {
+  id: string;
+  created: number;
+  amount: number;
+  amountRefunded: number;
+  refunded: boolean;
+  name: string | null;
+  monthly: boolean;
+};
+
+export type RawCharge = {
+  id: string;
+  created: number;
+  amount: number;
+  amount_refunded: number;
+  refunded: boolean;
+  status: string;
+  captured: boolean;
+  billing_details?: { name?: string | null } | null;
+  /** Only sent by API versions before 2025-03-31.basil. */
+  invoice?: unknown;
+  description?: string | null;
+};
+
+export type Contribution = {
+  date: string;
+  name: string;
+  amountCents: number;
+  kind: "Monthly" | "One time";
+  refundedCents: number;
+};
 
 export type MonthRange = {
   /** Unix seconds, America/New_York month boundaries. End is exclusive. */
@@ -39,6 +73,8 @@ export type Summary = {
   payoutTotalCents: number;
   activeMonthlyCount: number;
   hasActivity: boolean;
+  /** Only present when names are switched on and the charges could be read. */
+  contributions?: Contribution[];
 };
 
 const zoneParts = new Intl.DateTimeFormat("en-US", {
@@ -82,6 +118,67 @@ export function previousMonthRange(now: Date): MonthRange {
   return month === 1 ? monthRange(year - 1, 12) : monthRange(year, month - 1);
 }
 
+export const showNames = (value: string | undefined): boolean => value === "1";
+
+/** Keeps succeeded, captured charges and drops everything the report does not use. */
+export function trimCharges(raw: RawCharge[]): Charge[] {
+  return raw
+    .filter((c) => c.status === "succeeded" && c.captured)
+    .map((c) => ({
+      id: c.id,
+      created: c.created,
+      amount: c.amount,
+      amountRefunded: c.amount_refunded,
+      refunded: c.refunded,
+      name: c.billing_details?.name ?? null,
+      monthly: Boolean(c.invoice) || /^subscription\b/i.test(c.description ?? ""),
+    }));
+}
+
+/**
+ * Reads charges only when names are switched on. A key without Charges read (403) gives
+ * `unavailable` so the totals still go out. Any other failure is thrown.
+ */
+export async function loadCharges(
+  enabled: boolean,
+  fetchCharges: () => Promise<Charge[]>,
+): Promise<{ charges?: Charge[]; unavailable: boolean }> {
+  if (!enabled) return { unavailable: false };
+  try {
+    return { charges: await fetchCharges(), unavailable: false };
+  } catch (e) {
+    if ((e as { status?: number }).status !== 403) throw e;
+    return { unavailable: true };
+  }
+}
+
+/** First name and last initial. */
+export function displayName(fullName: string | null | undefined): string {
+  const words = (fullName ?? "").trim().split(/\s+/).filter(Boolean);
+  // An address or a number is not a name. "Last, First" would print the whole last name.
+  if (!words.length || /[@\d]/.test(fullName ?? "") || (words.length > 1 && words[0].endsWith(","))) {
+    return "Name not given";
+  }
+  const [head, ...tail] = words[0];
+  const first = head.toUpperCase() + tail.join("");
+  const initial = words.length > 1 ? words[words.length - 1].match(/\p{L}/u)?.[0] : undefined;
+  return initial ? `${first} ${initial.toUpperCase()}.` : first;
+}
+
+const shortDate = new Intl.DateTimeFormat("en-US", { timeZone: ZONE, month: "short", day: "numeric" });
+
+function listContributions(charges: Charge[]): Contribution[] {
+  return [...charges]
+    .sort((a, b) => a.created - b.created)
+    .map((c) => ({
+      date: shortDate.format(new Date(c.created * 1000)),
+      name: displayName(c.name),
+      amountCents: c.amount,
+      kind: c.monthly ? "Monthly" : "One time",
+      refundedCents: c.refunded ? c.amount : c.amountRefunded,
+    }));
+}
+
 const CONTRIBUTION_TYPES = new Set(["charge", "payment"]);
 // Money taken back: each negative one of these counts as a refund or dispute.
 const REFUND_TYPES = new Set(["refund", "payment_refund", "payment_failure_refund", "payment_reversal"]);
@@ -92,6 +189,7 @@ export function summarize(
   balanceTransactions: BalanceTransaction[],
   payouts: Payout[],
   activeMonthlyCount: number,
+  charges?: Charge[],
 ): Summary {
   let contributionCount = 0;
   let grossCents = 0;
@@ -140,6 +238,7 @@ export function summarize(
       .reduce((sum, p) => sum + p.amount, 0),
     activeMonthlyCount,
     hasActivity: activity > 0 || payouts.length > 0,
+    ...(charges ? { contributions: listContributions(charges) } : {}),
   };
 }
 
@@ -153,7 +252,10 @@ const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
 
 const FOOTER = "This is an automated report from rtfcarrollton.org. Reply to Clint with any questions.";
 
-export function renderEmail(summary: Summary & { label: string }): { subject: string; text: string; html: string } {
+const NAMES_NOTE = "Names are first name and last initial only. Please keep this report within the group's trusted servants.";
+const UNAVAILABLE = "Contribution list unavailable (the report key needs Charges read access).";
+
+export function renderEmail(summary: Summary & { label: string; contributionsUnavailable?: boolean }): { subject: string; text: string; html: string } {
   const s = summary;
   const subject = `RTF 7th Tradition report: ${s.label}`;
   const intro = s.hasActivity
@@ -178,11 +280,26 @@ export function renderEmail(summary: Summary & { label: string }): { subject: st
   ]);
   if (payouts.length) payouts.push(["Total to the bank", dollars(s.payoutTotalCents)]);
 
+  const list = s.contributions ?? [];
+  const note = (c: Contribution) => {
+    if (!c.refundedCents) return "";
+    return c.refundedCents >= c.amountCents ? "refunded" : `refunded ${dollars(c.refundedCents)}`;
+  };
+
   const lines = (rows: [string, string][]) => rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const text = [
     intro,
     lines(totals),
     `Payouts to the bank\n${payouts.length ? lines(payouts) : "None this month."}`,
+    ...(list.length
+      ? [
+          `Contributions\n${list
+            .map((c) => [c.date, c.name, dollars(c.amountCents), c.kind, note(c)].filter(Boolean).join(", "))
+            .join("\n")}`,
+        ]
+      : []),
+    ...(s.contributionsUnavailable ? [UNAVAILABLE] : []),
+    ...(list.length ? [NAMES_NOTE] : []),
     FOOTER,
   ].join("\n\n");
 
@@ -195,12 +312,30 @@ export function renderEmail(summary: Summary & { label: string }): { subject: st
       )
       .join("")}</table>`;
 
+  const cell = (value: string, style = "") =>
+    `<td style="padding:6px 8px 6px 0;border-bottom:1px solid #ddd${style}">${escapeHtml(value)}</td>`;
+  const contributions = list.length
+    ? `<h3 style="font-size:15px;margin:24px 0 8px">Contributions</h3>` +
+      `<table style="border-collapse:collapse;width:100%">${list
+        .map(
+          (c) =>
+            `<tr>${cell(c.date, ";white-space:nowrap")}${cell(c.name)}` +
+            cell(dollars(c.amountCents), ";text-align:right;white-space:nowrap") +
+            `${cell(note(c) ? `${c.kind} (${note(c)})` : c.kind)}</tr>`,
+        )
+        .join("")}</table>`
+    : "";
+
   const html =
     `<div style="font-family:Arial,sans-serif;font-size:15px;color:#222;max-width:480px">` +
     `<p>${escapeHtml(intro)}</p>${table(totals)}` +
     `<h3 style="font-size:15px;margin:24px 0 8px">Payouts to the bank</h3>` +
     (payouts.length ? table(payouts) : "<p>None this month.</p>") +
-    `<p style="font-size:12px;color:#666;margin-top:24px">${FOOTER}</p></div>`;
+    contributions +
+    (s.contributionsUnavailable ? `<p>${escapeHtml(UNAVAILABLE)}</p>` : "") +
+    `<p style="font-size:12px;color:#666;margin-top:24px">` +
+    (list.length ? `${escapeHtml(NAMES_NOTE)}<br>` : "") +
+    `${FOOTER}</p></div>`;
 
   return { subject, text, html };
 }

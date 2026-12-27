@@ -1,5 +1,5 @@
 import "server-only";
-import type { BalanceTransaction, MonthRange, Payout } from "./treasurer-report.ts";
+import { trimCharges, type BalanceTransaction, type Charge, type MonthRange, type Payout, type RawCharge } from "./treasurer-report.ts";
 
 // Read only Stripe calls for the treasurer report. Customers are never expanded or read,
 // and each response is cut down to the fields below before it leaves this file.
@@ -21,7 +21,8 @@ async function listAll<T extends Item>(path: string, params: Record<string, stri
     });
     const body = await res.json().catch(() => null);
     if (!res.ok || !body) {
-      throw new Error(`Stripe ${path} failed (${res.status}): ${body?.error?.message ?? "no error message"}`);
+      const message = `Stripe ${path} failed (${res.status}): ${body?.error?.message ?? "no error message"}`;
+      throw Object.assign(new Error(message), { status: res.status });
     }
     const page = body as Page<T>;
     all.push(...page.data);
@@ -44,6 +45,15 @@ export async function fetchPayouts(range: MonthRange): Promise<Payout[]> {
     "arrival_date[lt]": String(range.payoutEnd),
   });
   return rows.map(({ arrival_date, amount, status }) => ({ arrival_date, amount, status }));
+}
+
+/** Only called when REPORT_SHOW_NAMES=1. */
+export async function fetchCharges(range: MonthRange): Promise<Charge[]> {
+  const rows = await listAll<RawCharge>("charges", {
+    "created[gte]": String(range.start),
+    "created[lt]": String(range.end),
+  });
+  return trimCharges(rows);
 }
 
 export async function countActiveMonthly(): Promise<number> {
