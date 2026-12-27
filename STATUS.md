@@ -4,7 +4,7 @@
 
 - Clint lifted the hold: REPORT_TO now = Derek, Scott (GSR), and Clint (addresses only in drafts.md and Vercel). Redeployed. Nothing was sent by this change; the first report they get is the scheduled 2027-01-01 run covering December. A real cron fire is still unverified, so check Clint's inbox on Jan 1.
 - Report stays totals only. Names (first name, last initial) are being built as an OFF-by-default switch REPORT_SHOW_NAMES (branch worktree-report-names, in progress); turning it on is a Group Conscience call and also needs Charges read added to the Stripe key.
-- STATUS edits from here are uncommitted until the report-names worktree session exits.
+- Names switch merged and deployed OFF (commit 423e6e6). Live dry run after deploy, December so far: 3 contributions, $56.00 given, $2.53 fees, $53.47 net, 1 monthly giver, showNames false. The $50 monthly payment was charged the plain card rate ($1.75), so no extra subscription fee showed on it.
 
 ## 2026-12-27 late: first real contributions
 
