@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
-import { GIVE_URL, hasContribute } from "@/lib/contribute";
+import { GIVE_URL, ZELLE_TO, hasContribute } from "@/lib/contribute";
 
 export const metadata: Metadata = {
   title: "7th Tradition QR Sheet | RTF",
@@ -26,7 +26,8 @@ export default async function ContributePrintPage() {
           nav, footer { display: none !important; }
           main { padding-top: 0 !important; }
           @page { size: letter; margin: 0.5in; }
-          .sheet { border: none !important; min-height: auto !important; }
+          .sheet { border: none !important; min-height: auto !important; padding: 0 !important; gap: 1rem !important; }
+          .qr-box { max-width: 5in !important; }
           .no-print { display: none !important; }
         }
       `}</style>
@@ -46,6 +47,13 @@ export default async function ContributePrintPage() {
             Scan with your phone camera to contribute by debit card
           </p>
           <p className="text-xl">A.A. members only. You choose the amount.</p>
+          <p className="text-sm">
+            Each card payment costs the group 30 cents plus about 3%. Giving $5
+            or more at once sends more to the group.
+          </p>
+          {ZELLE_TO && (
+            <p className="text-xl break-all">Or Zelle, no fee: {ZELLE_TO}</p>
+          )}
           <p className="text-sm">rtfcarrollton.org/give</p>
           <p className="no-print text-xs text-gray-500">
             Use your browser&apos;s Print command. Letter size, one page.

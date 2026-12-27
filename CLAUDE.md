@@ -44,3 +44,5 @@ Deploy with `vercel --prod`. Git is not connected to Vercel.
 
 - The group accepts 7th Tradition contributions by debit card through a Stripe payment link. The feature is hidden (pages 404, no nav, footer, or home links) until `NEXT_PUBLIC_CONTRIBUTE_URL` is set in Vercel, then redeploy (it is inlined at build time).
 - Pages: `/contribute` and `/contribute/print` (QR sheet, letter size). Config in `lib/contribute.ts` (https URLs only).
+
+Monthly and Zelle: both are optional, hidden when unset, only appear while the card page is on, and need a redeploy after a change. `NEXT_PUBLIC_CONTRIBUTE_MONTHLY` (`10=https://...,20=https://...`, up to 4) adds "Give monthly" buttons. `NEXT_PUBLIC_CONTRIBUTE_PORTAL_URL` adds the change or cancel link. `NEXT_PUBLIC_ZELLE_TO` shows the Zelle address on the page and the print sheet. The page also carries a short card fee note.

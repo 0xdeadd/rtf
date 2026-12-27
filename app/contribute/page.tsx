@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HandCoins, CreditCard, Printer } from "lucide-react";
-import { CONTRIBUTE_URL, hasContribute, isTestLink } from "@/lib/contribute";
+import {
+  CONTRIBUTE_URL,
+  MONTHLY_OPTIONS,
+  PORTAL_URL,
+  ZELLE_TO,
+  hasContribute,
+  isTestLink,
+} from "@/lib/contribute";
 
 export const metadata: Metadata = {
   title: "7th Tradition | RTF",
@@ -64,7 +71,70 @@ export default function ContributePage() {
                 <CreditCard className="w-5 h-5" aria-hidden="true" />
                 Contribute by card
               </a>
-              <p className="mt-4 text-sm">
+              <p className="mt-4 text-sm max-w-md mx-auto">
+                Every card payment costs the group 30 cents plus about 3%. On a $1
+                gift that is a third of it; on $10 it is about 6%. Giving for
+                the week or the month at once sends more to the group. A single
+                dollar is best in the basket.
+              </p>
+
+              {MONTHLY_OPTIONS.length > 0 && (
+                <div className="mt-8 border-t border-warm-gray pt-6">
+                  <h2 className="text-xl font-semibold text-navy-dark">
+                    Give monthly
+                  </h2>
+                  <p className="mt-2">
+                    Set it once. One card fee a month instead of one at every
+                    meeting. You can change or cancel it any time.
+                  </p>
+                  <div className="mt-4 flex flex-wrap justify-center gap-3">
+                    {MONTHLY_OPTIONS.map((option) => (
+                      <a
+                        key={option.amount}
+                        href={option.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center border-2 border-navy text-navy font-semibold px-5 py-2.5 rounded-lg hover:bg-navy hover:text-white transition-colors"
+                      >
+                        ${option.amount} a month
+                      </a>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-sm">
+                    {PORTAL_URL ? (
+                      <a
+                        href={PORTAL_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-navy hover:text-amber transition-colors font-medium underline"
+                      >
+                        Change or cancel a monthly contribution
+                      </a>
+                    ) : (
+                      "To change or cancel, use the link in your Stripe receipt email."
+                    )}
+                  </p>
+                </div>
+              )}
+
+              {ZELLE_TO && (
+                <div className="mt-8 border-t border-warm-gray pt-6">
+                  <h2 className="text-xl font-semibold text-navy-dark">
+                    Zelle (no fee)
+                  </h2>
+                  <p className="mt-2">Send from your bank&apos;s app to</p>
+                  <p className="mt-2">
+                    <span className="inline-block select-all break-all rounded-lg border border-warm-gray bg-warm-white px-4 py-2 font-mono text-lg text-navy-dark">
+                      {ZELLE_TO}
+                    </span>
+                  </p>
+                  <p className="mt-2 text-sm">
+                    The whole amount reaches the group.
+                  </p>
+                </div>
+              )}
+
+              <p className="mt-6 text-sm">
                 <Link
                   href="/contribute/print"
                   className="inline-flex items-center gap-1.5 text-navy hover:text-amber transition-colors font-medium"
