@@ -1,5 +1,9 @@
 # RTF site status
 
+## 2026-12-29: QR now opens the 7th Tradition page
+
+- Clint: people scanning the QR could not find the monthly options. /give (what the printed QR encodes) now redirects to /contribute, not straight to the Stripe one-time link. Printed sheets keep working. Deployed and checked live (commit 36f4372). The print sheet's wording was not changed.
+
 ## 2026-12-29: payout check, and a correction on the subscription fee
 
 - Stripe balance checked 12/29: $53.47 incoming, all three payments Pending, available 2027-01-03. No payouts yet, so nothing has reached Synovus.
