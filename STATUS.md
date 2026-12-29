@@ -1,5 +1,11 @@
 # RTF site status
 
+## 2026-12-29: payout check, and a correction on the subscription fee
+
+- Stripe balance checked 12/29: $53.47 incoming, all three payments Pending, available 2027-01-03. No payouts yet, so nothing has reached Synovus.
+- CORRECTION: there IS an extra fee on monthly gifts. Stripe posted "Billing - Usage Fee" of $0.35 on 12/28 (0.7% of the $50 subscription payment), separate from the card fee. The 12/27 note saying no extra subscription fee showed was wrong; it posts a day later as its own line. Expected first deposit is about $53.12. Fee note on the site does not mention this 0.7%.
+- GitHub main pushed 12/29 (in sync). Stale Stripe support Gmail draft deleted at Clint's request.
+
 ## 2026-12-27 late: report recipients set
 
 - Clint lifted the hold: REPORT_TO now = Derek, Scott (GSR), and Clint (addresses only in drafts.md and Vercel). Redeployed. Nothing was sent by this change; the first report they get is the scheduled 2027-01-01 run covering December. A real cron fire is still unverified, so check Clint's inbox on Jan 1.
