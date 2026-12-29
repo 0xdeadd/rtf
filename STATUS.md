@@ -4,6 +4,7 @@
 
 - Stripe balance checked 12/29: $53.47 incoming, all three payments Pending, available 2027-01-03. No payouts yet, so nothing has reached Synovus.
 - CORRECTION: there IS an extra fee on monthly gifts. Stripe posted "Billing - Usage Fee" of $0.35 on 12/28 (0.7% of the $50 subscription payment), separate from the card fee. The 12/27 note saying no extra subscription fee showed was wrong; it posts a day later as its own line. Expected first deposit is about $53.12. Fee note on the site does not mention this 0.7%.
+- Payout schedule was MANUAL (found 12/29). Changed to Automatic, Daily at Clint's request; Stripe confirmed saved. First payout expected once funds are available 2027-01-03; a real deposit at Synovus still unverified. Payout statement descriptor not set.
 - GitHub main pushed 12/29 (in sync). Stale Stripe support Gmail draft deleted at Clint's request.
 
 ## 2026-12-27 late: report recipients set
